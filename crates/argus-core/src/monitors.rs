@@ -834,6 +834,16 @@ pub struct TaskbarMonitor {
     /// primary display, whichever that is. While that display is away or
     /// shows no taskbar, it sits on the primary display's.
     pub display: String,
+    /// The displays whose taskbars it sits on besides `display`'s, by the
+    /// same keys; none counts while `display` is empty. While one is away or
+    /// shows no taskbar, the monitor does not show there. A list that does
+    /// not read (a hand edit) is empty, keeping the other settings.
+    #[serde(deserialize_with = "lenient_monitor")]
+    pub more_displays: Vec<String>,
+    /// On every display's taskbar, whatever displays are chosen; those stay
+    /// for when it is turned off.
+    #[serde(deserialize_with = "lenient_monitor")]
+    pub every_display: bool,
     /// How its values are written; one that does not read (a hand edit) is
     /// the default, keeping the other settings.
     #[serde(deserialize_with = "lenient_monitor")]
@@ -910,6 +920,60 @@ pub fn taskbar_swapped(swapped: &BTreeSet<String>) -> BTreeSet<String> {
         .collect()
 }
 
+/// The taskbars the monitor sits on, by their displays' keys: one the
+/// primary display's taskbar stands in for while it is away (empty for the
+/// primary display), and others, none of them the primary display's.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct TaskbarSpread {
+    pub lead: String,
+    pub more: Vec<String>,
+}
+
+impl TaskbarMonitor {
+    /// The displays chosen by name, each once; none while it follows the
+    /// primary display.
+    pub fn chosen_displays(&self) -> Vec<&str> {
+        let mut chosen = Vec::new();
+        if self.display.is_empty() {
+            return chosen;
+        }
+        for key in std::iter::once(&self.display).chain(&self.more_displays) {
+            if !key.is_empty() && !chosen.contains(&key.as_str()) {
+                chosen.push(key.as_str());
+            }
+        }
+        chosen
+    }
+
+    /// The taskbars it sits on with these `displays` (key, whether primary).
+    /// The primary display's leads when it is among them: another one's lead
+    /// may have to stand in there, and two never share a taskbar.
+    pub fn spread(&self, displays: &[(String, bool)]) -> TaskbarSpread {
+        if self.every_display {
+            return TaskbarSpread {
+                lead: String::new(),
+                more: displays
+                    .iter()
+                    .filter(|(_, primary)| !primary)
+                    .map(|(key, _)| key.clone())
+                    .collect(),
+            };
+        }
+        let mut here = Vec::new();
+        for key in self.chosen_displays() {
+            if let Some((_, primary)) = displays.iter().find(|(display, _)| display == key) {
+                here.push((key.to_owned(), *primary));
+            }
+        }
+        here.sort_by_key(|(_, primary)| !primary);
+        let mut here = here.into_iter().map(|(key, _)| key);
+        TaskbarSpread {
+            lead: here.next().unwrap_or_else(|| self.display.clone()),
+            more: here.collect(),
+        }
+    }
+}
+
 impl Default for TaskbarMonitor {
     fn default() -> Self {
         Self {
@@ -931,6 +995,8 @@ impl Default for TaskbarMonitor {
             value_color: DEFAULT_VALUE_COLOR.to_owned(),
             opacity: 100,
             display: String::new(),
+            more_displays: Vec::new(),
+            every_display: false,
             format: ValueFormat::default(),
             names: BTreeMap::new(),
             swapped: BTreeSet::new(),

@@ -803,7 +803,10 @@ impl Flyout {
             // Another display takes the monitor away from under the panel.
             let closes = matches!(
                 choice,
-                TaskbarChoice::Settings | TaskbarChoice::Hide | TaskbarChoice::Display(_)
+                TaskbarChoice::Settings
+                    | TaskbarChoice::Hide
+                    | TaskbarChoice::Display(_)
+                    | TaskbarChoice::Everywhere
             );
             let desktop = self.desktop.clone();
             let handle = self.desktop_window;

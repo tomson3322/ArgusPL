@@ -282,6 +282,9 @@
       "title": "Pantalla",
       "desc": "Si la pantalla elegida no está conectada o no muestra la barra de tareas, el monitor aparece en la pantalla principal.",
       "primary": "Pantalla principal",
+      "chosen": "Pantallas seleccionadas",
+      "all": "Todas las pantallas",
+      "note": "El monitor solo aparece en las pantallas donde Windows muestra una barra de tareas. Para las demás, active la barra de tareas en todas las pantallas en la configuración de Windows.",
       "item": "{name} ({width} × {height})",
       "unnamed": "Pantalla {index}",
       "absent": "Pantalla desconectada"

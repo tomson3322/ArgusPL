@@ -112,6 +112,7 @@ impl Fixture {
             })
             .collect();
         let shared = Arc::new(Shared {
+            slot: super::LEAD,
             state: Mutex::new(State {
                 place: TaskbarPlace::Tray,
                 offsets: TaskbarOffsets::default(),

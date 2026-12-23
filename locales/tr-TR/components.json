@@ -282,6 +282,9 @@
       "title": "Ekran",
       "desc": "Seçilen ekranın bağlantısı kesildiğinde veya ekranda görev çubuğu olmadığında izleyici ana ekranda görünür.",
       "primary": "Ana ekran",
+      "chosen": "Seçilen ekranlar",
+      "all": "Tüm ekranlar",
+      "note": "İzleyici yalnızca Windows’un görev çubuğu gösterdiği ekranlarda görünür. Diğerleri için Windows ayarlarından görev çubuğunu tüm ekranlarda açın.",
       "item": "{name} ({width} × {height})",
       "unnamed": "Ekran {index}",
       "absent": "Bağlantısı kesilmiş ekran"

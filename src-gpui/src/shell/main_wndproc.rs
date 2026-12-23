@@ -15,8 +15,8 @@ use super::foreground::{
     hide_main, resync_visibility, show_main, toggle_main_by_click, warm_flyouts,
 };
 use super::{
-    Anchor, RUNTIME, TRAY_MESSAGE, sync_system_theme, taskbar, taskbar_light,
-    taskbar_monitor_anchor, tray_anchor, wide,
+    Anchor, RUNTIME, TRAY_MESSAGE, sync_system_theme, taskbar, taskbar_displays_changed,
+    taskbar_light, taskbar_monitor_anchor, tray_anchor, wide,
 };
 use crate::{
     native_runtime::{Host, HostEvent},
@@ -295,6 +295,7 @@ fn taskbar_action(app: &Host, action: taskbar::Action) {
         taskbar::Action::Cut => app.emit(HostEvent::TaskbarCut),
         taskbar::Action::Reach => app.emit(HostEvent::TaskbarReach),
         taskbar::Action::Adjust => app.emit(HostEvent::TaskbarAdjust),
+        taskbar::Action::Displays => taskbar_displays_changed(app),
     }
 }
 

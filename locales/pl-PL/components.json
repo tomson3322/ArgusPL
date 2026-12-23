@@ -282,6 +282,9 @@
       "title": "Ekran",
       "desc": "Gdy wybrany ekran jest odłączony lub nie pokazuje paska zadań, monitor pojawia się na ekranie głównym.",
       "primary": "Ekran główny",
+      "chosen": "Wybrane ekrany",
+      "all": "Wszystkie ekrany",
+      "note": "Monitor pojawia się tylko na ekranach, na których Windows pokazuje pasek zadań. Aby był też na pozostałych, włącz w ustawieniach Windows pasek zadań na wszystkich ekranach.",
       "item": "{name} ({width} × {height})",
       "unnamed": "Ekran {index}",
       "absent": "Odłączony ekran"

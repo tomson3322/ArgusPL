@@ -62,8 +62,8 @@ pub(in crate::frontend) struct TaskbarPanel {
     /// The displays to choose from (key, name), the primary one first; none
     /// with one display and none chosen elsewhere.
     pub displays: Vec<(String, String)>,
-    /// The display chosen, by its key; empty for the primary one.
-    pub display: String,
+    /// The choices among `displays` it sits on, by their keys.
+    pub chosen: Vec<String>,
 }
 
 impl PartialEq for TaskbarPanel {
@@ -73,7 +73,7 @@ impl PartialEq for TaskbarPanel {
             && self.scale == other.scale
             && self.kinds == other.kinds
             && self.displays == other.displays
-            && self.display == other.display
+            && self.chosen == other.chosen
             && self.previews.len() == other.previews.len()
             && self
                 .previews
@@ -1398,20 +1398,33 @@ impl Desktop {
     pub(in crate::frontend) fn taskbar_panel(&mut self, scale: f32) -> TaskbarPanel {
         let (previews, ground) = self.taskbar_previews(scale);
         let monitor = &self.held.settings.taskbar_monitor;
-        let displays = super::pages::components::display_choices(&monitor.display, false);
+        let chosen = monitor.chosen_displays();
+        let mut displays = super::pages::components::display_choices(&chosen);
+        let chosen = if monitor.every_display {
+            vec![super::pages::components::EVERYWHERE.to_owned()]
+        } else if chosen.is_empty() {
+            // The primary display, whichever that is.
+            vec![String::new()]
+        } else {
+            chosen.into_iter().map(str::to_owned).collect()
+        };
+        displays.push((
+            super::pages::components::EVERYWHERE.to_owned(),
+            label("components.taskbar.display.all"),
+        ));
         TaskbarPanel {
             style: String::from(monitor.style),
             previews,
             ground,
             scale,
             kinds: self.taskbar_panel_kinds(),
-            // The primary display and one other at least.
-            displays: if displays.len() > 2 {
+            // The primary display, one other at least, and all of them.
+            displays: if displays.len() > 3 {
                 displays
             } else {
                 Vec::new()
             },
-            display: monitor.display.clone(),
+            chosen,
         }
     }
 
@@ -1656,11 +1669,19 @@ impl Desktop {
             TaskbarChoice::Display(display) => {
                 // The monitor leaves the panel behind on the taskbar it was on.
                 self.close_tray_panel(cx);
+                let displays = Some(display).filter(|key| !key.is_empty());
                 self.change_monitor(
-                    MonitorPatch::Taskbar(crate::settings::TaskbarMonitorPatch {
-                        display: Some(display),
-                        ..Default::default()
-                    }),
+                    MonitorPatch::Taskbar(crate::settings::TaskbarMonitorPatch::displays(
+                        displays.into_iter().collect(),
+                    )),
+                    window,
+                    cx,
+                );
+            }
+            TaskbarChoice::Everywhere => {
+                self.close_tray_panel(cx);
+                self.change_monitor(
+                    MonitorPatch::Taskbar(crate::settings::TaskbarMonitorPatch::everywhere()),
                     window,
                     cx,
                 );

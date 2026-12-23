@@ -282,6 +282,9 @@
       "title": "Display",
       "desc": "While the chosen display is disconnected or shows no taskbar, the monitor appears on the main display.",
       "primary": "Main display",
+      "chosen": "Selected displays",
+      "all": "All displays",
+      "note": "The monitor appears only on displays where Windows shows a taskbar. For the others, turn on the taskbar on all displays in Windows settings.",
       "item": "{name} ({width} × {height})",
       "unnamed": "Display {index}",
       "absent": "Disconnected display"

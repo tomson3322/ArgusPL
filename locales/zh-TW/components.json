@@ -282,6 +282,9 @@
       "title": "顯示器",
       "desc": "所選顯示器未連接或未顯示工作列時，顯示在主顯示器上。",
       "primary": "主顯示器",
+      "chosen": "所選顯示器",
+      "all": "所有顯示器",
+      "note": "僅在 Windows 顯示工作列的顯示器上出現。若要在其他顯示器上顯示，請在 Windows 設定中開啟在所有顯示器上顯示工作列。",
       "item": "{name}（{width} × {height}）",
       "unnamed": "顯示器 {index}",
       "absent": "未連接的顯示器"

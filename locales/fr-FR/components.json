@@ -282,6 +282,9 @@
       "title": "Écran",
       "desc": "Si l’écran choisi n’est pas connecté ou n’affiche pas de barre des tâches, le moniteur s’affiche sur l’écran principal.",
       "primary": "Écran principal",
+      "chosen": "Écrans sélectionnés",
+      "all": "Tous les écrans",
+      "note": "Le moniteur n’apparaît que sur les écrans où Windows affiche une barre des tâches. Pour les autres, activez la barre des tâches sur tous les écrans dans les paramètres Windows.",
       "item": "{name} ({width} × {height})",
       "unnamed": "Écran {index}",
       "absent": "Écran déconnecté"

@@ -64,7 +64,7 @@ struct ShellRuntime {
     pub(super) away: Mutex<Option<(bool, Option<Instant>)>>,
     pub(super) update: Mutex<Option<String>>,
     tray: Mutex<Option<Arc<tray::Worker>>>,
-    pub(super) taskbar: Mutex<Option<taskbar::Monitor>>,
+    pub(super) taskbar: Mutex<Option<taskbar::Monitors>>,
     pub(super) tray_id: OnceLock<GUID>,
     pub(super) version_4: AtomicBool,
     pub(super) key_select: Mutex<Option<Instant>>,
@@ -464,35 +464,32 @@ pub fn apply_taskbar_monitor(app: &Host, monitor: &TaskbarMonitor) {
         }
         return;
     }
-    let look = TaskbarLook::from(monitor);
-    if let Some(running) = running.as_ref() {
-        running.place(
-            monitor.place,
-            monitor.offsets,
-            look,
-            monitor.display.clone(),
-            monitor.font.clone(),
-        );
+    if let Some(running) = running.as_mut() {
+        running.apply(monitor);
         return;
     }
     let Some(main) = app.get_window("main").and_then(|window| window.hwnd().ok()) else {
         return;
     };
     let test = std::env::args().any(|arg| arg == "--test");
-    match taskbar::Monitor::spawn(
-        main,
-        monitor.place,
-        monitor.offsets,
-        look,
-        monitor.display.clone(),
-        monitor.font.clone(),
-        test,
-    ) {
+    match taskbar::Monitors::spawn(main, monitor, test) {
         Ok(started) => *running = Some(started),
         Err(error) => argus_core::diagnostics::warn(
             "taskbar monitor creation",
             argus_core::diagnostics::io(&error),
         ),
+    }
+}
+
+/// The displays changed: puts the running taskbar monitor on the taskbars
+/// it belongs on now, as the settings say.
+pub(crate) fn taskbar_displays_changed(app: &Host) {
+    let mut running = RUNTIME.taskbar.lock().unwrap();
+    if let Some(running) = running.as_mut() {
+        let monitor = app.settings().get().taskbar_monitor;
+        if monitor.enabled {
+            running.apply(&monitor);
+        }
     }
 }
 

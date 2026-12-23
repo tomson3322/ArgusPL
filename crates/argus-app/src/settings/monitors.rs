@@ -151,7 +151,10 @@ pub struct TaskbarMonitorPatch {
     pub value_color_mode: Option<ColorMode>,
     pub value_color: Option<Box<str>>,
     pub opacity: Option<u8>,
-    pub display: Option<String>,
+    pub display: Option<Box<str>>,
+    /// The displays besides `display`, in place of those saved.
+    pub more_displays: Option<Box<[String]>>,
+    pub every_display: Option<bool>,
     pub format: Option<ValueFormat>,
     /// Every reading's own name, in place of those saved.
     pub names: Option<BTreeMap<String, String>>,
@@ -170,6 +173,26 @@ pub struct TaskbarMonitorPatch {
 }
 
 impl TaskbarMonitorPatch {
+    /// Puts it on the taskbars of the displays `keys` name, and no others;
+    /// on the primary display's, whichever that is, for none.
+    pub fn displays(keys: Vec<String>) -> Self {
+        let mut keys = keys.into_iter();
+        Self {
+            display: Some(keys.next().unwrap_or_default().into()),
+            more_displays: Some(keys.collect()),
+            every_display: Some(false),
+            ..Self::default()
+        }
+    }
+
+    /// Puts it on every display's taskbar, keeping the displays chosen.
+    pub fn everywhere() -> Self {
+        Self {
+            every_display: Some(true),
+            ..Self::default()
+        }
+    }
+
     /// Sets `side`'s offset alone.
     pub fn offset(side: TaskbarPlace, offset: u16) -> Self {
         match side {
@@ -240,6 +263,12 @@ impl TaskbarMonitorPatch {
         }
         if newer.display.is_some() {
             self.display = newer.display;
+        }
+        if newer.more_displays.is_some() {
+            self.more_displays = newer.more_displays;
+        }
+        if newer.every_display.is_some() {
+            self.every_display = newer.every_display;
         }
         if newer.format.is_some() {
             self.format = newer.format;
@@ -313,7 +342,13 @@ impl TaskbarMonitorPatch {
             monitor.opacity = opacity;
         }
         if let Some(display) = self.display {
-            monitor.display = display;
+            monitor.display = display.into();
+        }
+        if let Some(more) = self.more_displays {
+            monitor.more_displays = more.into_vec();
+        }
+        if let Some(every) = self.every_display {
+            monitor.every_display = every;
         }
         if let Some(format) = self.format {
             monitor.format = format;

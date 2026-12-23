@@ -7,7 +7,7 @@
 //! taskbar at once and is saved.
 use super::*;
 use crate::frontend::monitors::KINDS;
-use crate::frontend::pages::components::{PanelKind, PanelOption, TASKBAR_STYLES};
+use crate::frontend::pages::components::{EVERYWHERE, PanelKind, PanelOption, TASKBAR_STYLES};
 use crate::frontend::reorder::{Flow, Lift, Lifted, Unseen};
 use crate::frontend::shift;
 
@@ -358,8 +358,9 @@ impl Flyout {
     }
 
     /// The displays to choose from, as tabs: the primary display, then each
-    /// by its monitor's name. Choosing one moves the monitor there and
-    /// closes the panel, which it leaves behind.
+    /// by its monitor's name, then all of them. Choosing one moves the
+    /// monitor there alone and closes the panel, which it leaves behind;
+    /// the components page chooses several.
     fn display_choice(&self, p: Palette, cx: &mut Context<Self>) -> Div {
         div()
             .flex()
@@ -376,11 +377,16 @@ impl Flyout {
                     .iter()
                     .enumerate()
                     .map(|(index, (key, name))| {
-                        let current = *key == self.monitor.display;
+                        let current = self.monitor.chosen.contains(key);
+                        let choice = if key == EVERYWHERE {
+                            TaskbarChoice::Everywhere
+                        } else {
+                            TaskbarChoice::Display(key.clone())
+                        };
                         self.pressable(
                             ("monitor-display", index),
                             name.clone(),
-                            Ask::Taskbar(TaskbarChoice::Display(key.clone())),
+                            Ask::Taskbar(choice),
                             if current {
                                 gpui_kit::gpui::transparent_black()
                             } else {

@@ -282,6 +282,9 @@
       "title": "Bildschirm",
       "desc": "Ist der gewählte Bildschirm nicht verbunden oder zeigt er keine Taskleiste, erscheint die Anzeige auf dem Hauptbildschirm.",
       "primary": "Hauptbildschirm",
+      "chosen": "Ausgewählte Bildschirme",
+      "all": "Alle Bildschirme",
+      "note": "Die Anzeige erscheint nur auf Bildschirmen, auf denen Windows eine Taskleiste zeigt. Für die übrigen schalten Sie in den Windows-Einstellungen die Taskleiste auf allen Bildschirmen ein.",
       "item": "{name} ({width} × {height})",
       "unnamed": "Bildschirm {index}",
       "absent": "Nicht verbundener Bildschirm"

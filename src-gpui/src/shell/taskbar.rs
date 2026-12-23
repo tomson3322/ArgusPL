@@ -48,9 +48,11 @@ mod flags;
 mod input;
 mod offset;
 mod parts;
+mod several;
 
 pub(crate) use adjust::{Adjust, Adjusted};
 pub(crate) use offset::{Reach, watch as watch_reach};
+pub(crate) use several::Monitors;
 
 use super::taskbar_draw::{
     Glow, Group, Layout, Look, PaintScratch, Painter, Reserve, Spot, block_of, lay_out_column,
@@ -63,8 +65,9 @@ use argus_view_logic::reading_card::Device;
 use argus_view_logic::taskbar_layout::Target;
 use classic::ClassicSpace;
 use flags::ShellFlags;
+use several::LEAD;
 use std::cell::RefCell;
-use std::sync::atomic::{AtomicBool, AtomicIsize, Ordering};
+use std::sync::atomic::{AtomicIsize, Ordering};
 use std::sync::{Arc, Condvar, Mutex};
 use std::time::{Duration, Instant};
 use windows::Win32::Foundation::*;
@@ -94,6 +97,9 @@ const POWER_CHANGED: u32 = WM_APP + 5;
 /// How often the taskbar's geometry and the shell's window are checked.
 const CHECK: Duration = Duration::from_millis(500);
 const TIMER: usize = 1;
+/// How long after a change the displays are looked at once more: while they
+/// change, Windows may not name all of them yet.
+const SETTLED: Duration = Duration::from_secs(3);
 
 /// What a pointer on the monitor asks of the main window.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -122,6 +128,9 @@ pub(crate) enum Action {
     /// The monitor being moved changed, or stopped being moved
     /// (`adjusted`).
     Adjust = 9,
+    /// The displays changed: the monitor may belong on other taskbars
+    /// (`Monitors::spread`).
+    Displays = 10,
 }
 
 impl Action {
@@ -136,22 +145,12 @@ impl Action {
             7 => Action::Cut,
             8 => Action::Reach,
             9 => Action::Adjust,
+            10 => Action::Displays,
             _ => return None,
         })
     }
 }
 
-/// The monitor's window on screen, physical pixels (left, top, right,
-/// bottom); none while it is not shown.
-static SHOWN: Mutex<Option<[i32; 4]>> = Mutex::new(None);
-/// The monitor shows readings, so sampling keeps the shown window's pace.
-static LIVE: AtomicBool = AtomicBool::new(false);
-/// While it shows: the display chosen for it (empty for the primary one)
-/// and whether the primary display's taskbar stands in for that display's.
-static ON: Mutex<Option<(String, bool)>> = Mutex::new(None);
-/// The readings the monitor has no room for, by their keys (`Cell::key`),
-/// while it is on a taskbar: all of them when none fits.
-static CUT: Mutex<Vec<String>> = Mutex::new(Vec::new());
 /// The edge of the primary display a test's stand-in taskbars are on.
 static TEST_EDGE: Mutex<Edge> = Mutex::new(Edge::Bottom);
 /// How long a test's stand-in taskbars are along their edge, logical
@@ -170,18 +169,15 @@ pub(crate) fn set_test_length(length: Option<i32>) {
     *TEST_LENGTH.lock().unwrap() = length;
 }
 
-/// The readings the monitor has no room for (`CUT`).
+/// The readings the monitor has no room for (`Told::cut`).
 pub(crate) fn cut() -> Vec<String> {
-    CUT.lock().unwrap().clone()
+    several::front(|told| told.cut.clone()).unwrap_or_default()
 }
 
 /// The monitor being moved along the taskbar, as last laid out; none while
 /// it is not being moved.
-static ADJUSTED: Mutex<Option<Adjusted>> = Mutex::new(None);
-
-/// The monitor being moved (`ADJUSTED`).
 pub(crate) fn adjusted() -> Option<Adjusted> {
-    *ADJUSTED.lock().unwrap()
+    several::front(|told| told.adjusted).flatten()
 }
 
 /// What the pointer rests on: a block of readings (by its first) or the
@@ -193,24 +189,15 @@ pub(crate) struct Hovered {
     pub rect: [i32; 4],
 }
 
-/// What the pointer last rested on, while it stays on the monitor.
-static HOVERED: Mutex<Option<Hovered>> = Mutex::new(None);
-/// Where the readings shown and the mark lie in the monitor's window
-/// (`Layout::spots`), while it shows.
-static SPOTS: Mutex<Vec<Spot>> = Mutex::new(Vec::new());
-
-/// What lit up under the pointer as the monitor was last drawn.
-static LIT: Mutex<Option<Glow>> = Mutex::new(None);
-
 /// What the pointer rests on (`Action::Rest`), while it stays there.
 pub(crate) fn hovered() -> Option<Hovered> {
-    HOVERED.lock().unwrap().clone()
+    several::front(|told| told.hovered.clone()).flatten()
 }
 
 /// What lit up under the pointer as the monitor was last drawn, and where
 /// in its window (`Layout::lit`): for tests.
 pub(crate) fn lit() -> Option<Glow> {
-    LIT.lock().unwrap().clone()
+    several::front(|told| told.lit.clone()).flatten()
 }
 
 /// The block `target` (a reading, or the mark) is in, and the room the
@@ -218,8 +205,8 @@ pub(crate) fn lit() -> Option<Glow> {
 /// the monitor shows it: what a test's card opens beside, as the pointer
 /// resting there would open it.
 pub(crate) fn spot(target: &Target) -> Option<(Target, [i32; 4])> {
-    let [x, y, ..] = shown_rect()?;
-    let spots = SPOTS.lock().unwrap();
+    let (shown, spots) = several::front(|told| (told.shown, told.spots.clone()))?;
+    let [x, y, ..] = shown?;
     let block = block_of(&spots, target)?.clone();
     let [left, top, right, bottom] = span_of(&spots, &block)?;
     Some((block, [x + left, y + top, x + right, y + bottom]))
@@ -234,15 +221,15 @@ fn point(l: LPARAM) -> [i32; 2] {
 }
 
 pub(crate) fn shown_rect() -> Option<[i32; 4]> {
-    *SHOWN.lock().unwrap()
+    several::front(|told| told.shown).flatten()
 }
 
 pub(crate) fn live() -> bool {
-    LIVE.load(Ordering::Relaxed)
+    several::live()
 }
 
 pub(crate) fn shown_on() -> Option<(String, bool)> {
-    ON.lock().unwrap().clone()
+    several::front(|told| told.on.clone()).flatten()
 }
 
 #[derive(Clone)]
@@ -266,6 +253,9 @@ struct State {
 }
 
 struct Shared {
+    /// Which of the monitors it is (`several`): the one that always sits on
+    /// a taskbar (`LEAD`), or another display's.
+    slot: u32,
     state: Mutex<State>,
     /// The worker's control window, `HWND` as a number; 0 until it exists.
     control: AtomicIsize,
@@ -295,29 +285,12 @@ pub(crate) struct Monitor {
 }
 
 impl Monitor {
-    /// Starts the monitor's thread; clicks on it are posted to `main`.
-    pub fn spawn(
-        main: HWND,
-        place: TaskbarPlace,
-        offsets: TaskbarOffsets,
-        look: Look,
-        display: String,
-        font: String,
-        test: bool,
-    ) -> std::io::Result<Self> {
+    /// Starts the thread of the monitor `slot`, which begins as `state`;
+    /// clicks on it are posted to `main`.
+    fn spawn(main: HWND, slot: u32, state: State, test: bool) -> std::io::Result<Self> {
         let shared = Arc::new(Shared {
-            state: Mutex::new(State {
-                place,
-                offsets,
-                look,
-                display,
-                font,
-                groups: Arc::default(),
-                format: ValueFormat::default(),
-                revision: 1,
-                closed: false,
-                seek: false,
-            }),
+            slot,
+            state: Mutex::new(state),
             control: AtomicIsize::new(0),
             done: (Mutex::new(false), Condvar::new()),
             test_hover: Mutex::new(None),
@@ -329,13 +302,10 @@ impl Monitor {
             .name("argus-taskbar".into())
             .spawn(move || {
                 run(worker.clone(), HWND(main as _), test);
-                LIVE.store(false, Ordering::Relaxed);
-                *SHOWN.lock().unwrap() = None;
-                *ON.lock().unwrap() = None;
-                CUT.lock().unwrap().clear();
-                offset::note(None);
-                *ADJUSTED.lock().unwrap() = None;
-                *LIT.lock().unwrap() = None;
+                several::forget(slot);
+                if slot == LEAD {
+                    offset::note(None);
+                }
                 *worker.done.0.lock().unwrap() = true;
                 worker.done.1.notify_all();
             })?;
@@ -400,37 +370,47 @@ impl Monitor {
         self.shared.post(TEST_HOVER);
     }
 
-    /// New readings, as the monitor's metrics show them.
-    pub fn readings(&self, mut groups: Vec<Group>, format: ValueFormat) {
-        for group in &mut groups {
-            for value in &mut group.history {
-                *value = (value.clamp(0., 1.) * 256.).round() / 256.;
-            }
-            for series in &mut group.pair {
-                for value in series {
-                    *value = (value.clamp(0., 1.) * 256.).round() / 256.;
-                }
-            }
-        }
+    /// New readings, as the monitor's metrics show them (`rounded`).
+    fn give(&self, groups: &Arc<Vec<Group>>, format: ValueFormat) {
         let mut state = self.shared.state.lock().unwrap();
-        if *state.groups == groups && state.format == format {
+        if state.groups == *groups && state.format == format {
             return;
         }
-        state.groups = Arc::new(groups);
+        state.groups = groups.clone();
         state.format = format;
         state.revision = state.revision.wrapping_add(1);
         drop(state);
         self.shared.post(CHANGED);
     }
 
-    /// Takes the monitor off the taskbar, waiting at most `wait` for it.
-    pub fn close(&self, wait: Duration) {
+    /// Asks the monitor to go off its taskbar.
+    fn leave(&self) {
         self.update(|state| state.closed = true);
         self.shared.post(CLOSE);
+    }
+
+    /// Waits at most `wait` for a monitor asked to go.
+    fn gone(&self, wait: Duration) {
         let (lock, done) = &self.shared.done;
         let finished = lock.lock().unwrap();
         let _ = done.wait_timeout_while(finished, wait, |finished| !*finished);
     }
+}
+
+/// Readings with their curves' points rounded, so that a change too small
+/// to see is none.
+fn rounded(mut groups: Vec<Group>) -> Vec<Group> {
+    for group in &mut groups {
+        for value in &mut group.history {
+            *value = (value.clamp(0., 1.) * 256.).round() / 256.;
+        }
+        for series in &mut group.pair {
+            for value in series {
+                *value = (value.clamp(0., 1.) * 256.).round() / 256.;
+            }
+        }
+    }
+    groups
 }
 
 /// The taskbar the monitor sits on and what it needs to know of it.
@@ -536,6 +516,9 @@ struct Worker {
     last_geometry: Option<Geometry>,
     last_shown: Option<ShownState>,
     sought: Sought,
+    /// When the leading monitor has the displays looked at once more
+    /// (`SETTLED`).
+    settling: Option<Instant>,
     failed: bool,
 }
 
@@ -615,9 +598,41 @@ const STAND_IN_CLASS: PCWSTR = w!("ArgusTestTaskbar");
 const TRAY_CLASS: PCWSTR = w!("TrayNotifyWnd");
 const START_CLASS: PCWSTR = w!("Start");
 
+/// How many monitors' threads use the window classes: the last to end
+/// unregisters them, as another may still make a window of theirs.
+static CLASS_USERS: Mutex<usize> = Mutex::new(0);
+
+fn take_classes() {
+    let mut users = CLASS_USERS.lock().unwrap();
+    if *users == 0 {
+        register(CONTROL_CLASS, Some(control_procedure), None);
+        register(WINDOW_CLASS, Some(window_procedure), None);
+    }
+    *users += 1;
+}
+
+fn release_classes() {
+    let mut users = CLASS_USERS.lock().unwrap();
+    *users = users.saturating_sub(1);
+    if *users > 0 {
+        return;
+    }
+    let module = Some(instance());
+    for class in [
+        WINDOW_CLASS,
+        CONTROL_CLASS,
+        START_CLASS,
+        TRAY_CLASS,
+        STAND_IN_CLASS,
+    ] {
+        unsafe {
+            let _ = UnregisterClassW(class, module);
+        }
+    }
+}
+
 fn run(shared: Arc<Shared>, main: HWND, test: bool) {
-    register(CONTROL_CLASS, Some(control_procedure), None);
-    register(WINDOW_CLASS, Some(window_procedure), None);
+    take_classes();
     let control = unsafe {
         CreateWindowExW(
             WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
@@ -636,6 +651,7 @@ fn run(shared: Arc<Shared>, main: HWND, test: bool) {
     };
     let Ok(control) = control else {
         argus_core::diagnostics::warn("taskbar monitor control window", "creation failed");
+        release_classes();
         return;
     };
     unsafe {
@@ -674,17 +690,8 @@ fn run(shared: Arc<Shared>, main: HWND, test: bool) {
     unsafe {
         let _ = KillTimer(Some(control), TIMER);
         let _ = DestroyWindow(control);
-        let module = Some(instance());
-        for class in [
-            WINDOW_CLASS,
-            CONTROL_CLASS,
-            START_CLASS,
-            TRAY_CLASS,
-            STAND_IN_CLASS,
-        ] {
-            let _ = UnregisterClassW(class, module);
-        }
     }
+    release_classes();
     crate::memory_pressure::decommit_unused_heaps();
 }
 
@@ -704,7 +711,10 @@ unsafe extern "system" fn control_procedure(
             LRESULT(0)
         }
         WM_TIMER => {
-            with_worker(|worker| worker.refresh(Wake::Timer));
+            with_worker(|worker| {
+                worker.settle();
+                worker.refresh(Wake::Timer);
+            });
             LRESULT(0)
         }
         CLOSE => {
@@ -723,7 +733,13 @@ unsafe extern "system" fn control_procedure(
             if message == WM_DISPLAYCHANGE {
                 super::displays::forget();
             }
-            with_worker(Worker::shell_changed);
+            with_worker(|worker| {
+                worker.shell_changed();
+                if message == WM_DISPLAYCHANGE && worker.leads() {
+                    worker.settling = Some(Instant::now() + SETTLED);
+                    worker.ask(Action::Displays);
+                }
+            });
             LRESULT(0)
         }
         _ if message != 0 && message == super::taskbar_created_message() => {
@@ -957,6 +973,7 @@ impl Worker {
             last_geometry: None,
             last_shown: None,
             sought: Sought::default(),
+            settling: None,
             failed: false,
         }
     }
@@ -1206,6 +1223,10 @@ impl Worker {
         } else {
             shell_taskbar(wanted)
         };
+        // The primary display's taskbar is the leading monitor's, also where
+        // it stands in for another: two never share one.
+        let leads = self.leads();
+        let found = found.filter(|found| leads || !(found.fallback || found.primary));
         let Some(found) = found else {
             if self.host.take().is_some() {
                 self.detach();
@@ -1284,13 +1305,26 @@ impl Worker {
     /// The readings the monitor has no room for changed: the interface
     /// lists them anew.
     fn set_cut(&self, cut: &[String]) {
-        let mut held = CUT.lock().unwrap();
-        if held.as_slice() == cut {
-            return;
+        let changed = self.tell(|told| {
+            let changed = told.cut.as_slice() != cut;
+            if changed {
+                told.cut = cut.to_vec();
+            }
+            changed
+        });
+        if changed {
+            self.ask(Action::Cut);
         }
-        *held = cut.to_vec();
-        drop(held);
-        self.ask(Action::Cut);
+    }
+
+    /// Whether it is the monitor that always sits on a taskbar.
+    fn leads(&self) -> bool {
+        self.shared.slot == LEAD
+    }
+
+    /// Changes what this monitor tells the interface.
+    fn tell<R>(&self, change: impl FnOnce(&mut several::Told) -> R) -> R {
+        several::tell(self.shared.slot, change)
     }
 
     /// Hide the monitor while the current taskbar has no room. Its painter
@@ -1316,9 +1350,11 @@ impl Worker {
         self.tracking = false;
         self.resting = false;
         self.under = None;
-        *HOVERED.lock().unwrap() = None;
-        *LIT.lock().unwrap() = None;
-        SPOTS.lock().unwrap().clear();
+        self.tell(|told| {
+            told.hovered = None;
+            told.lit = None;
+            told.spots.clear();
+        });
         // Gone from the taskbar, it stops being moved.
         self.pressed_adjusting = false;
         self.band = None;
@@ -1351,14 +1387,16 @@ impl Worker {
         if self.last_shown.as_ref() == Some(&next) {
             return;
         }
-        *SHOWN.lock().unwrap() = next.rect;
-        *ON.lock().unwrap() = next.on.clone();
+        let before = live();
+        self.tell(|told| {
+            told.shown = next.rect;
+            told.on = next.on.clone();
+        });
         let previous = self.last_shown.replace(next);
         if rect.is_none() && previous.is_some_and(|state| state.rect.is_some()) {
             // The pointer can have crossed to the card before its source disappeared.
             self.ask(Action::Leave);
         }
-        let before = LIVE.swap(rect.is_some(), Ordering::Relaxed);
         // On the taskbar while the window is away: a fresh sample at the
         // faster pace.
         if rect.is_some()
@@ -1527,7 +1565,20 @@ impl Worker {
             unsafe {
                 SetTimer(Some(control), TIMER, CHECK.as_millis() as u32, None);
             }
+            if self.leads() {
+                self.settling = Some(Instant::now() + SETTLED);
+            }
             self.shell_changed();
+        }
+    }
+
+    /// Has the displays looked at once more, some time after they changed
+    /// or the monitor started.
+    fn settle(&mut self) {
+        if self.settling.is_some_and(|at| at <= Instant::now()) {
+            self.settling = None;
+            super::displays::forget();
+            self.ask(Action::Displays);
         }
     }
 
@@ -1731,7 +1782,8 @@ impl Worker {
         // only where some are cut and the offset may be why, and the
         // farthest the first reading and the mark still fit, found as an
         // offset past the room is.
-        let page = offset::watched(now);
+        // The page asks of the leading monitor alone.
+        let page = self.shared.slot == LEAD && offset::watched(now);
         let reach = found
             .as_ref()
             .filter(|_| page || adjusting.is_some())
@@ -1751,7 +1803,7 @@ impl Worker {
                 offset::Reach::of(side, vertical, placed, lengths, asked, scale)
             });
         let noted = reach.filter(|_| page);
-        if (noted.is_some() || found.is_none()) && offset::note(noted) {
+        if self.shared.slot == LEAD && (noted.is_some() || found.is_none()) && offset::note(noted) {
             self.ask(Action::Reach);
         }
         let Some((
@@ -1838,7 +1890,7 @@ impl Worker {
         let changed = layout != self.layout || self.image.is_empty() || moved;
         if changed {
             self.layout = layout;
-            *SPOTS.lock().unwrap() = self.layout.spots.clone();
+            self.tell(|told| told.spots = self.layout.spots.clone());
         }
         let mut drawn = false;
         if self.placed != Some(placed) || !on_top {
@@ -1884,7 +1936,7 @@ impl Worker {
     /// not when it shows that already.
     fn draw_at(&mut self, window: HWND, scale: f32, at: Option<POINT>) -> bool {
         let lit = self.lit();
-        *LIT.lock().unwrap() = lit.clone();
+        self.tell(|told| told.lit = lit.clone());
         let Some(painter) = &self.painter else {
             return false;
         };
@@ -2036,7 +2088,7 @@ impl Worker {
                 ],
             })
         });
-        *HOVERED.lock().unwrap() = hovered;
+        self.tell(|told| told.hovered = hovered);
     }
 
     /// The pointer left the monitor. A card it opened stays while the
@@ -2047,7 +2099,7 @@ impl Worker {
         self.hover = false;
         self.resting = false;
         self.under = None;
-        *HOVERED.lock().unwrap() = None;
+        self.tell(|told| told.hovered = None);
         self.redraw();
     }
 
@@ -2078,7 +2130,7 @@ impl Worker {
                         self.hover = false;
                         self.resting = false;
                         self.under = None;
-                        *HOVERED.lock().unwrap() = None;
+                        self.tell(|told| told.hovered = None);
                     }
                 }
                 Adjust::End { keep } => self.end_adjusting(keep),
@@ -2202,13 +2254,10 @@ impl Worker {
     /// Tells the interface where the monitor being moved lies, when that
     /// changed.
     fn note_adjusted(&self, adjusted: Option<Adjusted>) {
-        let mut held = ADJUSTED.lock().unwrap();
-        if *held == adjusted {
-            return;
+        let before = self.tell(|told| std::mem::replace(&mut told.adjusted, adjusted));
+        if before != adjusted {
+            self.ask(Action::Adjust);
         }
-        *held = adjusted;
-        drop(held);
-        self.ask(Action::Adjust);
     }
 
     /// The pointer for the monitor's window while it is being moved: one
@@ -2283,6 +2332,7 @@ impl Worker {
 
     /// Passes what the pointer asks for to the main window's thread.
     fn ask(&self, action: Action) {
+        several::pointed(self.shared.slot, action);
         unsafe {
             let _ = PostMessageW(Some(self.main), MESSAGE, WPARAM(action as usize), LPARAM(0));
         }
@@ -3035,6 +3085,7 @@ mod tests {
 
         let monitor = Monitor {
             shared: Arc::new(Shared {
+                slot: super::LEAD,
                 state: Mutex::new(State {
                     place: TaskbarPlace::default(),
                     offsets: TaskbarOffsets::default(),
@@ -3072,7 +3123,8 @@ mod tests {
                     cells: vec![cell],
                     ..Group::default()
                 };
-                monitor.readings(vec![group], ValueFormat::default());
+                let groups = Arc::new(super::rounded(vec![group]));
+                monitor.give(&groups, ValueFormat::default());
                 wakes.push(Wake::Changed);
             }
             if half == 5 {

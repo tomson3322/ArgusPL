@@ -539,6 +539,53 @@ mod tests {
     use super::*;
 
     #[test]
+    fn the_taskbar_monitor_spreads_over_the_displays_chosen() {
+        let displays = |keys: &[(&str, bool)]| {
+            keys.iter()
+                .map(|(key, primary)| ((*key).to_owned(), *primary))
+                .collect::<Vec<_>>()
+        };
+        let keys = |keys: &[&str]| keys.iter().map(|key| (*key).to_owned()).collect::<Vec<_>>();
+        let all = displays(&[("a", true), ("b", false), ("c", false)]);
+        let spread = |monitor: &TaskbarMonitor, displays: &[(String, bool)]| {
+            let spread = monitor.spread(displays);
+            (spread.lead, spread.more)
+        };
+
+        // As saved before it could sit on several: one taskbar.
+        let mut monitor: TaskbarMonitor = serde_json::from_str("{}").unwrap();
+        assert_eq!(spread(&monitor, &all), (String::new(), keys(&[])));
+        monitor = serde_json::from_str(r#"{"display":"b"}"#).unwrap();
+        assert_eq!(spread(&monitor, &all), ("b".into(), keys(&[])));
+        // Away, it stays the one the primary display's stands in for.
+        assert_eq!(spread(&monitor, &all[..1]), ("b".into(), keys(&[])));
+
+        // Several: the primary display's leads, one away is left out.
+        TaskbarMonitorPatch::displays(keys(&["b", "a", "c", "b"])).apply(&mut monitor);
+        assert_eq!(monitor.chosen_displays(), ["b", "a", "c"]);
+        assert_eq!(spread(&monitor, &all), ("a".into(), keys(&["b", "c"])));
+        assert_eq!(spread(&monitor, &all[1..]), ("b".into(), keys(&["c"])));
+        assert_eq!(spread(&monitor, &[]), ("b".into(), keys(&[])));
+
+        // Everywhere: every display once, the choice kept.
+        TaskbarMonitorPatch::everywhere().apply(&mut monitor);
+        assert_eq!(spread(&monitor, &all), (String::new(), keys(&["b", "c"])));
+        let read: TaskbarMonitor =
+            serde_json::from_value(serde_json::to_value(&monitor).unwrap()).unwrap();
+        assert_eq!(read, monitor);
+        assert_eq!(read.chosen_displays(), ["b", "a", "c"]);
+
+        // The primary display again, and lists that do not read.
+        TaskbarMonitorPatch::displays(Vec::new()).apply(&mut monitor);
+        assert_eq!(spread(&monitor, &all), (String::new(), keys(&[])));
+        assert!(monitor.chosen_displays().is_empty());
+        let odd: TaskbarMonitor =
+            serde_json::from_str(r#"{"display":"b","moreDisplays":3,"everyDisplay":"x"}"#).unwrap();
+        assert_eq!(odd.display, "b");
+        assert!(odd.more_displays.is_empty() && !odd.every_display);
+    }
+
+    #[test]
     fn failed_save_does_not_enable_kernel_sensors_in_memory() {
         let directory = scratch();
         let store = SettingsStore::holding(directory.clone(), Settings::default());
@@ -984,6 +1031,8 @@ mod tests {
                 opacity: 70,
                 display: r"\\?\DISPLAY#ACM0001#5&1&UID4353#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}"
                     .into(),
+                more_displays: vec!["third display".into()],
+                every_display: true,
                 format: ValueFormat {
                     brief: true,
                     megabytes: true,

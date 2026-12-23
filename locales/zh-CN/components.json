@@ -282,6 +282,9 @@
       "title": "显示器",
       "desc": "所选显示器未连接或未显示任务栏时，显示在主显示器上。",
       "primary": "主显示器",
+      "chosen": "所选显示器",
+      "all": "所有显示器",
+      "note": "仅在 Windows 显示任务栏的显示器上出现。要在其他显示器上显示，请在 Windows 设置中开启在所有显示器上显示任务栏。",
       "item": "{name}（{width} × {height}）",
       "unnamed": "显示器 {index}",
       "absent": "未连接的显示器"

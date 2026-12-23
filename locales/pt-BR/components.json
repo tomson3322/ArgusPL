@@ -282,6 +282,9 @@
       "title": "Monitor",
       "desc": "Quando o monitor escolhido estiver desconectado ou sem barra de tarefas, o componente aparece no monitor principal.",
       "primary": "Monitor principal",
+      "chosen": "Monitores selecionados",
+      "all": "Todos os monitores",
+      "note": "O componente aparece apenas nos monitores em que o Windows mostra uma barra de tarefas. Para os demais, ative a barra de tarefas em todos os monitores nas configurações do Windows.",
       "item": "{name} ({width} × {height})",
       "unnamed": "Monitor {index}",
       "absent": "Monitor desconectado"
