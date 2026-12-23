@@ -1,0 +1,88 @@
+{
+  "skip": "Pomiń",
+  "back": "Wstecz",
+  "next": "Dalej",
+  "finish": "Rozpocznij",
+  "saveFailed": "Nie można zapisać ustawienia: {error}",
+  "welcome": {
+    "title": "Witamy w programie Argus",
+    "body": "Argus to nowoczesny menedżer zadań dla systemu Windows. Pokazuje procesy, wydajność, usługi, aplikacje autostartu i połączenia sieciowe oraz przechowuje historię użycia zasobów. W kilku krokach ustawisz najważniejsze opcje. Każdy krok można pominąć, a wszystko da się później zmienić w ustawieniach."
+  },
+  "display": {
+    "title": "Wyświetlanie i odświeżanie",
+    "navHint": "Panel boczny domyślnie pokazuje tylko ikony, a po rozwinięciu także nazwy stron.",
+    "motionHint": "Efekty przejścia przy zmianie stron oraz otwieraniu menu i okien dialogowych.",
+    "intervalHint": "Krótszy interwał zapewnia świeższe dane, ale zwiększa zużycie zasobów przez program Argus."
+  },
+  "background": {
+    "title": "Działanie w tle",
+    "body": "Argus może pozostawać w zasobniku, zapisywać historię i stosować reguły, zawsze gotowy do użycia.",
+    "autostartHint": "Uruchamia się w tle w zasobniku systemowym, bez okna.",
+    "hotkey": "Naciśnij {hotkey} w dowolnej chwili, aby pokazać lub ukryć program Argus; skrót można zmienić w ustawieniach.",
+    "hotkeyOff": "Skrót do pokazywania i ukrywania programu Argus jest wyłączony. Można go ponownie włączyć w ustawieniach.",
+    "hotkeyTaken": "{shortcut} jest używany przez system Windows lub inną aplikację (być może przez drugi uruchomiony program Argus). Wybierz inną kombinację w ustawieniach.",
+    "hotkeyProblem": "{problem} Skrót można zmienić w ustawieniach."
+  },
+  "components": {
+    "title": "Zasobnik i monitory",
+    "body": "Sprawdzaj stan systemu bez otwierania okna: bieżące odczyty mogą pokazywać zasobnik, pasek zadań i pulpit.",
+    "trayHint": "Każdy styl oprócz ikony aplikacji pokazuje na żywo użycie CPU.",
+    "taskbarHint": "Pokazuje użycie CPU, pamięci i inne odczyty na pasku zadań.",
+    "desktopHint": "Pokazuje odczyty w małym oknie na pulpicie.",
+    "more": "Odczyty, style i progi wybierzesz na stronie Komponenty."
+  },
+  "update": {
+    "title": "Aktualizacje",
+    "body": "Argus pobiera nowe wersje z GitHub Releases. Instalatory muszą przejść weryfikację podpisu, a bez potwierdzenia nic nie zostanie zainstalowane.",
+    "checkHint": "Około minuty po uruchomieniu, a potem raz dziennie.",
+    "notifyHint": "Używa powiadomień Windows, gdy Argus jest ukryty lub nieaktywny.",
+    "betaHint": "Kanał beta otrzymuje też wersje wstępne: nowe funkcje pojawiają się wcześniej, ale mogą być mniej stabilne.",
+    "routeAuto": "Automatycznie",
+    "unavailable": "Ta wersja nie może sama się aktualizować."
+  },
+  "privilege": {
+    "title": "Usługa uprzywilejowana (opcjonalnie)",
+    "body": "Domyślnie Argus działa jako użytkownik standardowy, więc nie może odczytać informacji o niektórych procesach systemowych ani ich zakończyć lub dostosować. Opcjonalna usługa uprzywilejowana działa w tle jako SYSTEM. Dzięki niej Argus może:",
+    "bodyElevated": "Argus działa jako administrator, więc zarządzanie procesami nie wymaga usługi uprzywilejowanej; nadal wymagają jej czujniki jądra i zastąpienie Menedżera zadań. Opcjonalna usługa uprzywilejowana działa w tle jako SYSTEM. Dzięki niej Argus może:",
+    "features": {
+      "end": "Kończyć, wstrzymywać i wznawiać procesy innych użytkowników (oprócz krytycznych procesów systemowych)",
+      "tune": "Ustawiać priorytet i tryb wydajności (także za pomocą reguł) oraz priorytet I/O i pamięci",
+      "inspect": "Pokazywać blokady plików, ruch sieciowy i dyskowy poszczególnych procesów oraz dane SMART dysków",
+      "control": "Sterować usługami Windows i usuwać je oraz zamykać połączenia sieciowe",
+      "sensors": "Zapewniać dostęp do czujników jądra (sterownik włącza się osobno)"
+    },
+    "risk": "Uprawnienie należy do bieżącego konta Windows: tych funkcji może użyć każdy program działający na tym koncie, co oznacza częściowe uprawnienia administratora. Instaluj usługę tylko na koncie, którego używasz osobiście.",
+    "replace": "W kolejnych krokach można włączyć czujniki jądra i zastąpienie Menedżera zadań.",
+    "manage": "Szczegóły, aktualizacja i ponowna instalacja: Ustawienia → Uprawnienia."
+  },
+  "sensors": {
+    "title": "Czujniki jądra (opcjonalnie)",
+    "body": "Odczytują temperaturę i pobór mocy z wewnętrznych czujników procesora.",
+    "install": "Uprawnienia administratora są potrzebne, gdy trzeba zainstalować lub uruchomić PawnIO.",
+    "checking": "Sprawdzanie stanu",
+    "enabled": "Włączone",
+    "disabled": "Niewłączone",
+    "needsService": "Najpierw zainstaluj i uruchom usługę uprzywilejowaną. Istniejącą usługę, z którą nie można się połączyć, można zaktualizować w ustawieniach.",
+    "configureService": "Skonfiguruj usługę",
+    "enable": "Włącz czujniki jądra",
+    "manage": "Odczyty są widoczne na stronie Wydajność, a czujniki wyłączysz w sekcji Ustawienia → Uprawnienia. Wyłączenie nie odinstalowuje współdzielonego sterownika."
+  },
+  "taskManager": {
+    "title": "Zastąpienie Menedżera zadań (opcjonalnie)",
+    "body": "Po włączeniu skrót Ctrl+Shift+Esc, polecenie Menedżer zadań w menu paska zadań i inne sposoby otwierania Menedżera zadań otwierają program Argus.",
+    "scope": "Dotyczy to całego komputera; inne konta nadal otwierają Menedżer zadań Windows. Jeśli Argus nie może się uruchomić, otwiera się Menedżer zadań Windows.",
+    "undo": "Można to w każdej chwili wyłączyć w sekcji Ustawienia → Uprawnienia, a osobne narzędzie przywracania działa nawet wtedy, gdy nie działa interfejs lub usługa.",
+    "needsService": "Zamiennik wymaga usługi uprzywilejowanej; najpierw zainstaluj ją i uruchom w kroku Usługa uprzywilejowana."
+  },
+  "tips": {
+    "title": "Wszystko gotowe",
+    "body": "Kilka sposobów na szybszą pracę:",
+    "pages": "{keys} lub {cycle} przełącza strony, {search} przeszukuje bieżącą stronę",
+    "menu": "Kliknij proces prawym przyciskiem, aby go zakończyć, zmienić priorytet, włączyć tryb wydajności lub dodać regułę; Ctrl + kliknięcie lub Shift + kliknięcie zaznacza kilka procesów naraz",
+    "pick": "Przeciągnij przycisk celownika z prawego górnego rogu na dowolne okno, aby znaleźć jego proces",
+    "drop": "Upuść plik lub folder na okno, aby znaleźć procesy, które go używają",
+    "history": "Strona Historia zapisuje użycie zasobów i najbardziej obciążające procesy w każdej chwili; polecenie Obserwuj proces w menu kontekstowym procesu na bieżąco zapisuje odczyty tego programu",
+    "ai": "Włącz Ustawienia → Dostęp AI, aby klienci AI na tym komputerze mogli odczytywać procesy, wydajność i historię przez MCP",
+    "reopen": "Ten przewodnik można w każdej chwili otworzyć ponownie na stronie Informacje."
+  }
+}

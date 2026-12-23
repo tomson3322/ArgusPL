@@ -1,0 +1,81 @@
+{
+  "location": {
+    "hkcuRun": "Rejestr (bieżący użytkownik)",
+    "hklmRun": "Rejestr (wszyscy użytkownicy)",
+    "hklmRun32": "Rejestr (wszyscy użytkownicy, 32-bitowy)",
+    "userFolder": "Folder Autostart (bieżący użytkownik)",
+    "commonFolder": "Folder Autostart (wszyscy użytkownicy)",
+    "package": "Pakiet aplikacji (bieżący użytkownik)",
+    "userTask": "Zaplanowane zadanie (bieżący użytkownik)",
+    "commonTask": "Zaplanowane zadanie (wszyscy użytkownicy)",
+    "systemTask": "Zaplanowane zadanie (SYSTEM)",
+    "otherTask": "Zaplanowane zadanie (inny użytkownik)"
+  },
+  "menu": {
+    "copyCommand": "Kopiuj polecenie"
+  },
+  "delete": {
+    "title": "Usunąć aplikację autostartu {name}?",
+    "registry": "Wpis „{entry}” zostanie usunięty z lokalizacji: {location}. Tej operacji nie można cofnąć; sam program zostanie zachowany.",
+    "file": "Wpis „{entry}” z lokalizacji: {location} zostanie przeniesiony do Kosza; sam program zostanie zachowany.",
+    "program": "Wpis „{entry}” z lokalizacji: {location} zostanie przeniesiony do Kosza. Ten plik to program lub skrypt uruchamiany przy starcie.",
+    "task": "Zaplanowane zadanie „{entry}” zostanie usunięte z Harmonogramu zadań. Tej operacji nie można cofnąć; sam program zostanie zachowany.",
+    "done": "Usunięto aplikację autostartu {name}.",
+    "error": {
+      "accessDenied": "Odmowa dostępu: nie można usunąć aplikacji autostartu {name}. Elementy wszystkich użytkowników wymagają uruchomienia programu Argus jako administrator; inne mogą być chronione uprawnieniami pliku lub rejestru.",
+      "taskAccessDenied": "Odmowa dostępu: nie można usunąć zaplanowanego zadania {name}. Uruchom program Argus jako administrator i spróbuj ponownie.",
+      "taskAccessDeniedElevated": "Odmowa dostępu: nie można usunąć zaplanowanego zadania {name}, mimo że Argus działa jako administrator.",
+      "notFound": "Nie znaleziono elementu autostartu {name}.",
+      "refused": "Nie można usunąć aplikacji autostartu {name}. Zadania autostartu pakietów aplikacji można tylko wyłączyć.",
+      "generic": "Nie można usunąć aplikacji autostartu {name}: {error}"
+    },
+    "disableOnly": "Można tylko wyłączyć"
+  },
+  "copied": {
+    "command": "polecenie"
+  },
+  "search": "Szukaj nazwy, wydawcy lub polecenia",
+  "column": {
+    "publisher": "Wydawca",
+    "location": "Lokalizacja",
+    "trigger": "Wyzwalacz"
+  },
+  "missing": {
+    "label": "Brak pliku",
+    "title": "Program, na który wskazuje to polecenie, już nie istnieje; ten element można wyłączyć"
+  },
+  "toggle": {
+    "enable": "Włącz: {name}",
+    "disable": "Wyłącz: {name}",
+    "error": {
+      "accessDenied": "Odmowa dostępu: nie można zmienić elementu autostartu {name}. Elementy i zaplanowane zadania wszystkich użytkowników, innych kont lub konta SYSTEM wymagają uruchomienia programu Argus jako administrator.",
+      "taskAccessDenied": "Odmowa dostępu: nie można zmienić zaplanowanego zadania {name}. Uruchom program Argus jako administrator i spróbuj ponownie.",
+      "taskAccessDeniedElevated": "Odmowa dostępu: nie można zmienić zaplanowanego zadania {name}, mimo że Argus działa jako administrator.",
+      "notFound": "Nie znaleziono elementu autostartu {name}.",
+      "refused": "Nie można zmienić elementu autostartu {name}."
+    }
+  },
+  "blocked": {
+    "unavailable": "Nie można odczytać stanu tego zadania autostartu. Nie wprowadzono zmian."
+  },
+  "stateUnavailable": "Niedostępny",
+  "loading": "Odczytywanie aplikacji autostartu…",
+  "noMatch": "Brak pasujących aplikacji autostartu",
+  "summary": "Włączone: {enabled} z {total}",
+  "note": "Wyłączone elementy można ponownie włączyć. Zmiana elementu autostartu wszystkich użytkowników wymaga uprawnień administratora.",
+  "locationFilter": {
+    "all": "Wszystkie",
+    "registry": "Rejestr",
+    "folder": "Folder Autostart",
+    "package": "Pakiet aplikacji",
+    "task": "Zaplanowane zadanie"
+  },
+  "trigger": {
+    "boot": "Rozruch",
+    "logon": "Logowanie",
+    "time": "O określonej porze",
+    "daily": "Codziennie",
+    "weekly": "Co tydzień",
+    "monthly": "Co miesiąc"
+  }
+}

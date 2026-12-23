@@ -1,0 +1,89 @@
+{
+  "state": {
+    "running": "Uruchomiona",
+    "stopped": "Zatrzymana",
+    "startPending": "Uruchamianie",
+    "stopPending": "Zatrzymywanie",
+    "paused": "Wstrzymana",
+    "pausePending": "Wstrzymywanie",
+    "continuePending": "Wznawianie"
+  },
+  "startType": {
+    "auto": "Automatyczny",
+    "autoDelayed": "Automatyczny (opóźnione uruchomienie)",
+    "manual": "Ręczny",
+    "disabled": "Wyłączony",
+    "boot": "Rozruchowy",
+    "system": "Systemowy",
+    "pending": "{type} po ponownym uruchomieniu"
+  },
+  "filter": {
+    "all": "Wszystkie",
+    "running": "Uruchomione",
+    "stopped": "Zatrzymane"
+  },
+  "search": "Szukaj nazwy, opisu lub PID",
+  "control": {
+    "start": "Uruchom usługę",
+    "stop": "Zatrzymaj usługę",
+    "restart": "Uruchom ponownie usługę",
+    "openConsoleTitle": "Otwórz konsolę Usługi systemu Windows"
+  },
+  "menu": {
+    "startType": "Typ uruchomienia: {type}",
+    "copyName": "Kopiuj nazwę usługi"
+  },
+  "delete": {
+    "title": "Usunąć usługę {name}?",
+    "body": "Usługa {service} i jej ustawienia zostaną usunięte. Tej operacji nie można cofnąć; pliki programu usługi zostaną zachowane.",
+    "running": "Usługa jeszcze się nie zatrzymała; system Windows usunie ją po zatrzymaniu.",
+    "system": "Plik wykonywalny usługi znajduje się w folderze Windows. Usunięcie usługi może wyłączyć funkcje systemu lub uniemożliwić uruchomienie systemu Windows.",
+    "done": "Usunięto usługę {name}.",
+    "pending": "Usługa {name} jest oznaczona do usunięcia. System Windows usunie ją, gdy się zatrzyma i nie będzie jej używał żaden inny program.",
+    "error": {
+      "accessDenied": "Odmowa dostępu: nie można usunąć usługi {name}. Włącz usługę uprzywilejowaną w ustawieniach lub uruchom program Argus jako administrator.",
+      "notFound": "Nie znaleziono usługi {name}.",
+      "refused": "Nie można usunąć usługi {name}.",
+      "serviceOutdated": "Odmowa dostępu: nie można usunąć usługi {name}. Wersja usługi uprzywilejowanej jest niezgodna; zaktualizuj usługę i spróbuj ponownie.",
+      "generic": "Nie można usunąć usługi {name}: {error}",
+      "accessDeniedPrivileged": "System Windows odrzucił żądanie usunięcia usługi „{name}”. Ta usługa może być chroniona przez system Windows lub oprogramowanie zabezpieczające."
+    }
+  },
+  "copied": {
+    "name": "nazwa usługi"
+  },
+  "column": {
+    "display": "Usługa",
+    "startType": "Typ uruchomienia",
+    "description": "Opis"
+  },
+  "loading": "Odczytywanie usług…",
+  "noMatch": "Brak pasujących usług",
+  "clearFilter": "Wyczyść filtry",
+  "summary": "Uruchomione: {running} z {total}",
+  "manageHint": "Zarządzanie większością usług wymaga usługi uprzywilejowanej lub uprawnień administratora.",
+  "packaged": {
+    "title": "Zmienić typ uruchomienia w rejestrze?",
+    "body": "System Windows odrzucił zmianę typu uruchomienia usługi pakietowej „{name}”. Argus może zapisać „{type}” w kluczu rejestru usługi.\n\nLista usług pokazuje, kiedy potrzebne jest ponowne uruchomienie systemu Windows. Aktualizacja aplikacji może przywrócić poprzedni typ uruchomienia.",
+    "confirm": "Zapisz w rejestrze",
+    "done": "Typ uruchomienia zapisano w rejestrze."
+  },
+  "error": {
+    "accessDenied": "Brak uprawnień do usługi „{name}”. Włącz usługę uprzywilejowaną w ustawieniach lub uruchom program Argus jako administrator.",
+    "notFound": "Nie znaleziono usługi {name}.",
+    "refused": "Argus nie może zmienić usługi {name}.",
+    "serviceOutdated": "Nie można zmienić usługi {name}: odmowa dostępu. Wersja usługi uprzywilejowanej jest niezgodna; zaktualizuj usługę i spróbuj ponownie.",
+    "accessDeniedPrivileged": "System Windows odrzucił zmianę usługi „{name}”. Ta usługa może być chroniona przez system Windows lub oprogramowanie zabezpieczające."
+  },
+  "failed": {
+    "start": "Nie można uruchomić usługi {name}: {error}",
+    "stop": "Nie można zatrzymać usługi {name}: {error}",
+    "restart": "Nie można ponownie uruchomić usługi {name}: {error}",
+    "startType": "Nie można zmienić typu uruchomienia usługi {name}: {error}"
+  },
+  "cause": {
+    "notFound": "Nie znaleziono usługi.",
+    "refused": "Argus nie pozwala wykonać tej operacji na usłudze.",
+    "accessDeniedPrivileged": "System Windows odrzucił operację. Ta usługa może być chroniona przez system Windows lub oprogramowanie zabezpieczające."
+  }
+}

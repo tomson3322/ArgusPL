@@ -1,0 +1,121 @@
+{
+  "loadingProcesses": "Odczytywanie procesów…",
+  "nav": {
+    "expand": "Rozwiń nawigację",
+    "collapse": "Zwiń nawigację",
+    "resize": "Zmień rozmiar nawigacji"
+  },
+  "page": {
+    "processes": "Procesy",
+    "performance": "Wydajność",
+    "services": "Usługi",
+    "startup": "Autostart",
+    "network": "Połączenia",
+    "history": "Historia",
+    "components": "Komponenty",
+    "settings": "Ustawienia",
+    "about": "Informacje"
+  },
+  "pageTitle": "{page} (Ctrl+{key})",
+  "elevation": {
+    "admin": "Administrator",
+    "service": "Usługa uprzywilejowana",
+    "standard": "Użytkownik standardowy"
+  },
+  "interval": {
+    "label": "Częstotliwość odświeżania",
+    "option": "Co {seconds} s"
+  },
+  "background": {
+    "notice": {
+      "minimized": "Gdy okno było zminimalizowane, Argus odświeżał dane co {to} s zamiast co {from} s, aby oszczędzać zasoby.",
+      "tray": "Gdy Argus był w zasobniku, odświeżał dane co {to} s zamiast co {from} s, aby oszczędzać zasoby.",
+      "adjust": "Dostosuj",
+      "quiet": "Nie przypominaj"
+    }
+  },
+  "pause": "Wstrzymaj odświeżanie",
+  "resume": "Wznów odświeżanie",
+  "window": {
+    "onTop": "Zawsze na wierzchu",
+    "onTopOff": "Wyłącz opcję zawsze na wierzchu"
+  },
+  "more": {
+    "label": "Więcej akcji",
+    "runTask": "Uruchom nowe zadanie…",
+    "fileLock": "Znajdź procesy używające pliku…",
+    "fileLockDetail": "Lub upuść pliki",
+    "exportCsv": "Eksportuj bieżącą stronę do CSV…",
+    "csvFile": "Pliki CSV",
+    "csvSaved": "Wyeksportowano plik CSV.",
+    "csvFailed": "Nie można zapisać pliku CSV. Sprawdź, czy folder pozwala na zapis i czy plik nie jest używany.",
+    "csvRows": {
+      "one": "{count} wiersz",
+      "few": "{count} wiersze",
+      "many": "{count} wierszy",
+      "other": "{count} wierszy"
+    }
+  },
+  "details": {
+    "label": "Panel szczegółów",
+    "mode": {
+      "open": "Zawsze pokazuj",
+      "auto": "Pokazuj po zaznaczeniu procesu",
+      "closed": "Ukryj"
+    },
+    "current": "Panel szczegółów: {mode}",
+    "next": "Kliknij, aby ustawić „{mode}”; kliknij prawym przyciskiem, aby wybrać"
+  },
+  "search": {
+    "processes": "Szukaj nazwy, PID, ścieżki lub usługi",
+    "short": "Szukaj",
+    "clear": "Wyczyść wyszukiwanie"
+  },
+  "viewMode": {
+    "apps": {
+      "label": "Aplikacje"
+    },
+    "tree": {
+      "label": "Drzewo"
+    },
+    "list": {
+      "label": "Lista"
+    },
+    "treemap": {
+      "label": "Rozkład"
+    }
+  },
+  "status": {
+    "threads": "Wątki",
+    "handles": "Dojścia",
+    "cached": "Podręczna",
+    "pagedPool": "Pula stronicowana",
+    "uptime": "Czas pracy",
+    "orderHeld": "Sortowanie wstrzymane",
+    "orderHeldHint": "Wskaźnik jest nad listą procesów: wiersze pozostają na miejscach podczas odświeżania, a sortowanie następuje po opuszczeniu listy.",
+    "paused": "Odświeżanie wstrzymane",
+    "holdHint": "Przytrzymaj Ctrl na stronie Procesy lub Wydajność, aby na chwilę wstrzymać",
+    "interval": "Odświeżanie co {seconds} s",
+    "version": "v{version}",
+    "versionHint": "Argus {version} · {build}\nKliknij, aby zobaczyć nowości w tej wersji; kliknij prawym przyciskiem, aby skopiować numer wersji"
+  },
+  "star": {
+    "title": "Dodaj gwiazdkę projektowi Argus w serwisie GitHub",
+    "body": "Argus jest darmowy i ma otwarty kod źródłowy. Gwiazdka w serwisie GitHub pomaga innym go znaleźć i wspiera dalszy rozwój.",
+    "open": "Dodaj gwiazdkę",
+    "quiet": "Nie przypominaj",
+    "off": "Wyłączono przypomnienie o gwiazdce. Można je ponownie włączyć w ustawieniach.",
+    "settings": "Otwórz ustawienia"
+  },
+  "portable": {
+    "title": "To jest wersja przenośna",
+    "body": "Wersja przenośna nie ma aktualizacji w aplikacji, skrótu w menu Start ani wpisu odinstalowywania w systemie Windows. Jeśli włączysz usługę uprzywilejowaną, uruchamianie jako administrator lub zastąpienie Menedżera zadań, usuń te składniki w ustawieniach przed skasowaniem pliku wykonywalnego; do codziennego użytku zalecany jest instalator (ustawienia i historia zostaną zachowane).",
+    "website": "Pobierz z witryny",
+    "github": "Pobierz z serwisu GitHub"
+  },
+  "pickWindow": {
+    "label": "Znajdź proces okna",
+    "hint": "Naciśnij i przeciągnij na okno, a potem zwolnij, aby znaleźć jego proces",
+    "dragNotice": "Naciśnij i przeciągnij celownik na okno docelowe, a potem zwolnij, aby znaleźć jego proces."
+  }
+}

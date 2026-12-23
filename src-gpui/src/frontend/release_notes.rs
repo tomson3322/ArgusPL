@@ -14,7 +14,8 @@ pub(super) fn source(locale: Locale) -> &'static str {
     match locale {
         Locale::ZhCn => include_str!("../../../changelog/zh-CN.md"),
         Locale::ZhTw => include_str!("../../../changelog/zh-TW.md"),
-        Locale::EnUs => include_str!("../../../changelog/en-US.md"),
+        // The changelog is not translated into Polish: the English one shows.
+        Locale::EnUs | Locale::PlPl => include_str!("../../../changelog/en-US.md"),
         Locale::EsEs => include_str!("../../../changelog/es-ES.md"),
         Locale::DeDe => include_str!("../../../changelog/de-DE.md"),
         Locale::JaJp => include_str!("../../../changelog/ja-JP.md"),

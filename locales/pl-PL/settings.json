@@ -1,0 +1,876 @@
+{
+  "sections": {
+    "language": "Język i wygląd",
+    "startup": "Uruchamianie i zasobnik",
+    "hotkey": "Skróty klawiaturowe",
+    "privilege": "Uprawnienia",
+    "motion": "Animacje",
+    "data": "Dane i historia",
+    "ai": "Dostęp AI",
+    "rules": "Reguły",
+    "update": "Aktualizacje",
+    "transfer": "Import i eksport"
+  },
+  "toggle": {
+    "on": "Wł.",
+    "off": "Wył."
+  },
+  "refreshStatus": "Odśwież stan",
+  "errorHelp": "Jak to naprawić",
+  "vitals": {
+    "title": "Pasek przeglądu procesów",
+    "desc": "W trybie automatycznym pasek przeglądu zwija się, gdy w oknie brakuje miejsca.",
+    "auto": "Automatycznie",
+    "show": "Zawsze pokazuj",
+    "hide": "Ukryty"
+  },
+  "visibility": {
+    "title": "Reguły ukrywania procesów systemowych",
+    "desc": "Wskaż programy, które mają być zawsze widoczne lub dodatkowo ukrywane. Strony Procesy i Połączenia mają wspólne reguły; ukrywanie włącza się ikoną na pasku narzędzi."
+  },
+  "userGroups": {
+    "title": "Grupuj procesy według użytkowników",
+    "desc": "Tryb automatyczny grupuje tylko wtedy, gdy zalogowany jest więcej niż jeden użytkownik, także w rozłączonych sesjach.",
+    "auto": "Automatycznie",
+    "on": "Zawsze grupuj",
+    "off": "Nigdy nie grupuj"
+  },
+  "holdOrder": {
+    "title": "Wstrzymaj sortowanie po najechaniu",
+    "desc": "Odczyty nadal się odświeżają; wiersze są sortowane ponownie, gdy wskaźnik opuści listę."
+  },
+  "language": {
+    "title": "Język wyświetlania",
+    "notSaved": "Język został zmieniony, ale nie udało się tego zapisać; po następnym uruchomieniu Argus może wrócić do poprzedniego języka. {error}"
+  },
+  "theme": {
+    "title": "Motyw",
+    "system": "Taki sam jak w systemie Windows",
+    "light": "Jasny",
+    "dark": "Ciemny",
+    "notSaved": "Motyw został zmieniony, ale nie udało się tego zapisać; po następnym uruchomieniu Argus może wrócić do poprzedniego motywu. {error}"
+  },
+  "navigation": {
+    "title": "Położenie nawigacji",
+    "desc": "Panel boczny domyślnie pokazuje tylko ikony; rozwija go przycisk ☰ w lewym górnym rogu.",
+    "side": "Z boku",
+    "top": "U góry"
+  },
+  "startup": {
+    "autostart": {
+      "title": "Uruchamiaj przy logowaniu do systemu Windows",
+      "desc": "Uruchamia się w tle w zasobniku systemowym.",
+      "portableNote": "Wersja przenośna zapisuje w autostarcie ścieżkę tego pliku wykonywalnego; wyłącz tę opcję przed przeniesieniem lub usunięciem pliku.",
+      "error": "Nie można zmienić ustawienia autostartu: {error}"
+    },
+    "startPage": {
+      "title": "Strona domyślna"
+    },
+    "trayPage": {
+      "title": "Po otwarciu z zasobnika",
+      "desc": "Dotyczy otwierania z zasobnika lub za pomocą skrótu.",
+      "current": "Zachowaj bieżącą stronę",
+      "default": "Otwórz stronę domyślną"
+    },
+    "closeToTray": {
+      "title": "Działaj w tle po zamknięciu",
+      "desc": "Zamknięcie okna pozostawia program Argus w tle; monitory na pasku zadań i pulpicie, historia i reguły nadal działają.",
+      "off": "Zamknięcie okna kończy program Argus, a z nim monitory na pasku zadań i pulpicie, historię i reguły.",
+      "error": "Nie można zapisać ustawienia: {error}"
+    }
+  },
+  "shortcuts": {
+    "title": "Skróty klawiaturowe",
+    "view": "Pokaż skróty",
+    "scope": "Skróty codziennych czynności, nawigacji i list.",
+    "global": "Globalne",
+    "globalHint": "Bieżące ustawienie. Działa też podczas używania innych aplikacji.",
+    "inputHint": "Skróty w aplikacji nie wpływają na inne programy. Skróty kończenia procesów nie działają w polach tekstowych, oknach dialogowych i menu.",
+    "disabled": "Niewłączony",
+    "navigation": "Przełączanie stron",
+    "cyclePages": "Następna / poprzednia strona",
+    "pauseTitle": "Wstrzymanie podczas przytrzymania",
+    "searchTitle": "Wyszukiwanie",
+    "search": "Przeszukuje bieżącą stronę lub przechodzi do wyszukiwania procesów, gdy strona nie ma pola wyszukiwania. Poza polami tekstowymi działa też klawisz /, a na stronie Procesy wyszukiwanie rozpoczyna wpisanie litery lub cyfry.",
+    "runTask": "Uruchamia program albo otwiera plik lub folder z dowolnej strony. Nie działa podczas pisania.",
+    "pause": "Przytrzymaj, aby wstrzymać odświeżanie na stronie Procesy lub Wydajność; zwolnij, aby wrócić do poprzedniego stanu.",
+    "end": "Kończy zaznaczony proces lub grupę aplikacji, z potwierdzeniem.",
+    "taskManager": "Otwiera program Argus, gdy włączone jest zastąpienie Menedżera zadań.",
+    "close": "Zamknij listę skrótów",
+    "table": "Gdy aktywna jest lista",
+    "select": "Zaznacz poprzedni / następny element",
+    "page": "Zaznacz o stronę wyżej / niżej",
+    "ends": "Zaznacz pierwszy / ostatni element",
+    "selectRange": "Procesy: rozszerz zaznaczenie w górę / w dół",
+    "selectAll": "Procesy: zaznacz wszystko",
+    "pickRow": "Procesy: dodaj element do zaznaczenia lub usuń go",
+    "pickRange": "Procesy: zaznacz wszystkie elementy od ostatnio klikniętego do tego",
+    "expand": "Procesy: zwiń / rozwiń grupę lub kategorię albo zaznacz element nadrzędny / podrzędny",
+    "details": "Procesy: otwórz szczegóły",
+    "copyName": "Kopiuj nazwę zaznaczenia",
+    "copyDetails": "Kopiuj szczegóły zaznaczenia",
+    "endTable": "Procesy: zakończ zaznaczone, z potwierdzeniem",
+    "endDirect": "Procesy: zakończ zaznaczone bez potwierdzenia",
+    "clear": "Usuń zaznaczenie; jeśli aktywne jest wyszukiwanie procesów, najpierw je wyczyść. Gdy nie ma czego czyścić, zminimalizuj okno do paska zadań.",
+    "scrollSideways": "Gdy wskaźnik jest nad listą, przewiń w bok do innych kolumn",
+    "history": "Gdy aktywny jest wykres historii",
+    "time": "Wybierz poprzedni / następny punkt w czasie",
+    "timeJump": "Przejdź wstecz / do przodu o większy krok",
+    "timeFirst": "Wybierz najwcześniejszy punkt wykresu",
+    "latest": "Wróć do najnowszych odczytów i odświeżaj dalej",
+    "zoom": "Powiększ / pomniejsz",
+    "zoomReset": "Pokaż cały zakres",
+    "clearCursor": "Wyczyść kursor i zaznaczenie",
+    "historyMouse": "Mysz na wykresie historii",
+    "mouse": {
+      "hover": "Najechanie",
+      "hoverText": "Pokaż odczyty i procesy z tej chwili",
+      "click": "Kliknięcie",
+      "clickText": "Przypnij kursor; gdy krzywa pokazuje średnie, zaznacz kliknięty odcinek",
+      "drag": "Przeciągnięcie po wykresie",
+      "dragText": "Zaznacz zakres",
+      "right": "Kliknięcie wykresu prawym przyciskiem",
+      "rightText": "Wróć do najnowszych odczytów i odświeżaj dalej",
+      "pin": "Kliknięcie znacznika kursora",
+      "pinText": "Wyczyść kursor i zaznaczenie",
+      "wheel": "Kółko",
+      "wheelText": "Zmień skalę zakresu czasu; przy najnowszych odczytach prawa krawędź pozostaje na miejscu",
+      "shiftWheel": "Shift + kółko",
+      "shiftWheelText": "Przesuń zakres czasu i wstrzymaj odświeżanie",
+      "ctrlClick": "Ctrl + kliknięcie",
+      "shiftClick": "Shift + kliknięcie",
+      "double": "Dwukrotne kliknięcie wykresu",
+      "doubleText": "Pokaż cały zakres",
+      "navigator": "Przeciągnięcie nawigatora",
+      "navigatorText": "Przesuń lub zmień skalę; to tylko wstrzymuje odświeżanie i nigdy samo nie wraca do najnowszych",
+      "divider": "Przeciągnięcie linii między torami",
+      "dividerText": "Zmień wysokość torów",
+      "grip": "Przeciągnięcie uchwytu z lewej strony tytułu toru",
+      "gripText": "Zmień kolejność torów",
+      "reading": "Przeciągnięcie odczytu na wykres",
+      "readingText": "Nałóż go na tor lub dodaj tor"
+    }
+  },
+  "hotkey": {
+    "title": "Pokaż lub ukryj Argus",
+    "help": "Naciśnij i zwolnij kombinację klawiszy, aby ją zapisać. Esc anuluje; Backspace wyłącza skrót.",
+    "recording": "Naciśnij nową kombinację klawiszy…",
+    "change": "Zmień",
+    "reset": "Przywróć domyślny",
+    "retry": "Ponów próbę",
+    "confirmUse": "Użyj mimo to",
+    "rerecord": "Nagraj ponownie",
+    "done": {
+      "saved": "Zapisano. Skrót to teraz {keys}",
+      "off": "Skrót jest wyłączony; włączysz go ponownie przełącznikiem."
+    },
+    "unknownKey": "Ten klawisz",
+    "hint": {
+      "order": "Najpierw przytrzymaj klawisze modyfikujące (Ctrl, Alt, Shift lub Win), a potem naciśnij drugi klawisz.",
+      "multipleKeys": "Skrót globalny może zawierać tylko jeden zwykły klawisz.",
+      "lockKey": "Caps Lock, Num Lock i Scroll Lock nie są częścią kombinacji i są ignorowane.",
+      "maybeTaken": "Jeśli po naciśnięciu kombinacji nic się nie dzieje, może jej używać system Windows lub inna aplikacja."
+    },
+    "warning": {
+      "common": "{shortcut} ma własne działanie w wielu aplikacjach. Jako skrót globalny przestanie w nich działać.",
+      "inApp": "{shortcut} przełącza strony lub wyszukuje w programie Argus. Jako skrót globalny nie będzie już tego robić.",
+      "imeSwitch": "Ctrl+Space zwykle przełącza metodę wprowadzania. Jako skrót globalny nie będzie już tego robić.",
+      "numpad": "Cyfry i separator dziesiętny z klawiatury numerycznej uruchamiają skrót tylko przy włączonym Num Lock.",
+      "printScreen": "{shortcut} może kolidować ze zrzutem ekranu systemu Windows lub aplikacji do zrzutów."
+    },
+    "error": {
+      "invalid": "{shortcut} nie może być skrótem: {reason}",
+      "taken": "{shortcut} jest używany przez system Windows lub inną aplikację (być może przez drugi uruchomiony program Argus). Wybierz inną kombinację.",
+      "failed": "Nie można zarejestrować {shortcut} (błąd {code}).",
+      "saveFailed": "Nie można zapisać ustawienia. Skrót pozostaje bez zmian."
+    },
+    "issue": {
+      "invalid": "Nie rozpoznano kombinacji.",
+      "noKey": "Same klawisze modyfikujące nie mogą być skrótem; dodaj zwykły klawisz.",
+      "unsupported": "{key} nie może być użyty w skrócie globalnym.",
+      "lockKey": "Caps Lock, Num Lock i Scroll Lock nie mogą być częścią kombinacji.",
+      "needsModifier": "Kombinacja musi zawierać Ctrl, Alt lub Win (oprócz F13–F24 i Shift+F1–F11). Inne kombinacje z samym Shift przeszkadzałyby w pisaniu w każdej aplikacji.",
+      "reserved": "{shortcut} jest używany przez system Windows lub większość aplikacji.",
+      "taskManager": "Ctrl+Shift+Esc otwiera Menedżer zadań. Aby otwierał program Argus, włącz „Zastąp Menedżer zadań” w sekcji Ustawienia → Uprawnienia.",
+      "editing": "{shortcut} służy do kopiowania, wklejania i innych czynności edycji."
+    }
+  },
+  "privilege": {
+    "desc": "Pozwala programowi Argus działającemu jako użytkownik standardowy zarządzać procesami i usługami systemowymi oraz zbierać dane wymagające uprawnień administratora.",
+    "statusDesc": "Argus automatycznie łączy się z usługą, gdy ta działa.",
+    "state": {
+      "busy": "Oczekiwanie na uprawnienia administratora lub trwa operacja na usłudze…",
+      "checking": "Sprawdzanie stanu usługi…",
+      "unknown": "Nie można teraz odczytać stanu",
+      "notInstalled": "Niezainstalowana",
+      "connected": "Połączono · {version}",
+      "incompatible": "Uruchomiona, niezgodna wersja",
+      "unreachable": "Uruchomiona, ale nie można się teraz połączyć",
+      "stopped": "Zatrzymana",
+      "startPending": "Uruchamianie",
+      "stopPending": "Zatrzymywanie",
+      "unavailable": "Niedostępna",
+      "broken": "Uszkodzona",
+      "deletePending": "Usuwanie w toku"
+    },
+    "outdated": "Wersja usługi {service} nie odpowiada wersji Argus {app}. Kliknij Zaktualizuj usługę.",
+    "incompatible": "Kliknij Zaktualizuj usługę, aby zainstalować wersję odpowiadającą programowi Argus; Argus połączy się z nią automatycznie.",
+    "install": {
+      "title": "Włączyć usługę uprzywilejowaną?",
+      "body": "Usługa w tle uruchamia się z systemem Windows i pozwala bieżącemu kontu Windows bez ponownego pytania o uprawnienia:\n· kończyć, wstrzymywać i wznawiać procesy dowolnego użytkownika (oprócz krytycznych procesów systemowych) oraz zmieniać ich priorytet, rdzenie CPU i tryb wydajności;\n· uruchamiać, zatrzymywać i usuwać dowolną usługę Windows oraz zmieniać jej typ uruchomienia, w tym usługi oprogramowania zabezpieczającego i Windows Update;\n· zamykać dowolne połączenie IPv4 TCP oraz widzieć blokady plików, ruch sieciowy, odczyty i zapisy na dysku każdego procesu;\n· odczytywać dane SMART dysków i czujników jądra.\n\nInne programy na tym koncie też mogą wywoływać usługę, co w praktyce daje im częściowe uprawnienia administratora. Instaluj ją tylko na koncie osobistym. Instalacja wymaga uprawnień administratora, a usługę można w każdej chwili odinstalować w ustawieniach.",
+      "portableWarning": "Używasz wersji przenośnej, która nie ma wpisu odinstalowywania w systemie Windows. Instalacja rejestruje automatycznie uruchamianą usługę w folderze Program Files\\Argus Privileged; przed usunięciem tego pliku odinstaluj usługę lub użyj opcji „Wyczyść składniki systemowe” w ustawieniach. Do codziennego użytku zalecany jest instalator.",
+      "action": "Zainstaluj i włącz"
+    },
+    "uninstall": {
+      "title": "Odinstalować usługę uprzywilejowaną?",
+      "body": "{lead} Czynności na procesach i usługach systemowych będą wtedy ograniczone bieżącymi uprawnieniami programu Argus. Odinstalowanie wymaga uprawnień administratora.",
+      "confirm": "Odinstaluj usługę",
+      "action": "Odinstaluj",
+      "leadRestore": "Najpierw zostanie przywrócony Menedżer zadań Windows, a potem usługa w tle zostanie zatrzymana i usunięta.",
+      "leadNative": "Usługa w tle zostanie zatrzymana i usunięta.",
+      "leadOther": "Usługa w tle zostanie zatrzymana i usunięta; konfiguracja Menedżera zadań innego programu pozostanie bez zmian.",
+      "leadUnknown": "Jeśli Argus zastąpił Menedżer zadań, najpierw zostanie przywrócony Menedżer zadań Windows, a potem usługa w tle zostanie zatrzymana i usunięta."
+    },
+    "start": "Uruchom usługę",
+    "update": "Zaktualizuj usługę",
+    "ready": "Usługa uprzywilejowana jest gotowa.",
+    "uninstalled": "Usługa uprzywilejowana została odinstalowana.",
+    "broken": {
+      "repair": "Kliknij Napraw usługę, aby ponownie zainstalować pliki usługi i połączyć się z nią, lub Odinstaluj, aby usunąć pozostałą rejestrację. Obie czynności wymagają uprawnień administratora.",
+      "remove": "Kliknij Odinstaluj, aby usunąć pozostałą rejestrację usługi; potem usługę można zainstalować ponownie. Odinstalowanie wymaga uprawnień administratora.",
+      "notice": "Usługa uprzywilejowana jest uszkodzona i nie może się uruchomić. Zobacz Ustawienia → Uprawnienia.",
+      "view": "Wyświetl"
+    },
+    "stopped": "Usługa uprzywilejowana zatrzymała się, więc odczyty czujników jądra są niedostępne. Uruchom ją ponownie w sekcji Ustawienia → Uprawnienia.",
+    "deletePending": "Usługa została odinstalowana. System Windows dokończy jej usuwanie po zamknięciu programów, które ją pokazują, np. konsoli Usługi; odśwież stan, aby to sprawdzić. Usuwanie kończy też ponowne uruchomienie systemu Windows.",
+    "repair": {
+      "title": "Naprawić usługę uprzywilejowaną?",
+      "body": "Brakuje rekordu autoryzacji, więc nie można zweryfikować wcześniej autoryzowanego konta. Naprawa ponownie instaluje pliki usługi i autoryzuje bieżące konto Windows (usługę mogą wywoływać też inne programy na tym koncie; kontynuuj tylko na koncie osobistym). Najpierw zostanie wycofane aktywne zastąpienie Menedżera zadań. Wymaga uprawnień administratora.",
+      "confirm": "Napraw i włącz",
+      "action": "Napraw usługę"
+    }
+  },
+  "taskManager": {
+    "title": "Zastąp Menedżer zadań",
+    "desc": "Sprawia, że Ctrl+Shift+Esc i inne sposoby otwierania Menedżera zadań otwierają program Argus.",
+    "confirm": {
+      "title": "Zastąpić Menedżer zadań?",
+      "body": "Ctrl+Shift+Esc i inne sposoby otwierania Menedżera zadań będą otwierać program Argus. Zmiana dotyczy całego komputera; inne konta nadal otwierają Menedżer zadań Windows. Włączenie wymaga uprawnień administratora. Jeśli Argus się nie uruchomi, spróbuje otworzyć wbudowany Menedżer zadań. Zachowaj osobne narzędzie przywracania, aby móc cofnąć zmianę, gdy interfejs lub usługa nie działa.",
+      "portableWarning": "Używasz wersji przenośnej, która nie ma wpisu odinstalowywania w systemie Windows. Gdy zastąpienie jest aktywne, nie usuwaj tego pliku wykonywalnego ani folderu Argus Privileged, bo skróty Menedżera zadań przestaną działać; najpierw przywróć Menedżer zadań Windows lub użyj opcji „Wyczyść składniki systemowe”."
+    },
+    "enable": "Włącz zastąpienie",
+    "restore": "Przywróć Menedżer zadań Windows",
+    "openNative": "Otwórz jednorazowo Menedżer zadań Windows",
+    "openingNative": "Otwieranie…",
+    "openNativeHint": "Otwiera Menedżer zadań Windows jeden raz i zachowuje bieżące ustawienie zastąpienia.",
+    "openNativeFailed": "Nie można otworzyć Menedżera zadań Windows: {error}",
+    "enabled": "Zastąpienie Menedżera zadań jest włączone.",
+    "restored": "Menedżer zadań Windows został przywrócony.",
+    "busy": "Stosowanie ustawień Menedżera zadań…",
+    "checking": "Sprawdzanie ustawień Menedżera zadań…",
+    "unknown": "Nie można odczytać stanu zastąpienia",
+    "state": {
+      "disabled": "Używany jest Menedżer zadań Windows",
+      "revoked": "Zastąpienie usunięte",
+      "enabled": "Zastąpiony przez Argus",
+      "recoveryNeeded": "Wymaga przywrócenia",
+      "conflict": "Skonfigurowany przez inny program"
+    },
+    "retry": "Odśwież stan i spróbuj ponownie.",
+    "recovery": "Jeśli interfejs się nie otwiera, uruchom osobne narzędzie przywracania: {path}"
+  },
+  "motion": {
+    "window": {
+      "title": "Przejścia okna",
+      "desc": "Płynne pojawianie się i znikanie okna przy pokazywaniu, ukrywaniu, minimalizowaniu i przywracaniu. Domyślnie zgodnie z ustawieniem Efekty animacji systemu Windows."
+    },
+    "ui": {
+      "title": "Animacje interfejsu",
+      "desc": "Przejścia stron i okien dialogowych, przesuwany znacznik zaznaczenia i ruch ikon. Domyślnie zgodnie z ustawieniem Efekty animacji systemu Windows."
+    },
+    "chart": {
+      "title": "Animacje wykresów",
+      "desc": "Większa liczba klatek daje płynniejsze wykresy, ale zużywa więcej zasobów.",
+      "fluid": "Płynne ({fps} fps)",
+      "balanced": "Zrównoważone ({fps} fps)",
+      "pixel": "Oszczędne (co piksel)",
+      "off": "Wyłączone (jeden krok na próbkę)"
+    },
+    "acceleration": {
+      "title": "Akceleracja sprzętowa",
+      "desc": "Po wyłączeniu interfejs rysuje CPU zamiast GPU, a użycie CPU rośnie.",
+      "error": "Nie można zmienić akceleracji sprzętowej: {error}",
+      "recovery": "Poprzednie uruchomienie zatrzymało się podczas rysowania interfejsu. W tej sesji Argus używa CPU. Jeśli to się powtarza, wyłącz akcelerację sprzętową."
+    },
+    "gpu": {
+      "title": "GPU do rysowania",
+      "desc": "Wybierz GPU, który rysuje interfejs przy włączonej akceleracji sprzętowej. Domyślnie decyduje system, a gdy wybrany GPU jest niedostępny, używany jest inny.",
+      "auto": "Automatycznie",
+      "numbered": "{name} #{index}",
+      "unavailable": "{name} (niedostępny)",
+      "error": "Nie można zmienić GPU do rysowania: {error}"
+    },
+    "taskManager": {
+      "title": "Płynne pojawianie się ze skrótów Menedżera zadań",
+      "desc": "Okno pojawia się płynnie, gdy program Argus otwiera Ctrl+Shift+Esc, menu paska zadań lub inny skrót Menedżera zadań. Po wyłączeniu okno pojawia się od razu, nawet gdy system działa wolno."
+    }
+  },
+  "data": {
+    "intervalDesc": "Krótszy interwał daje dokładniejsze wykresy, ale zwiększa zużycie zasobów przez program Argus.",
+    "minimized": {
+      "title": "Odświeżanie po zminimalizowaniu",
+      "desc": "Dotyczy okna zminimalizowanego do paska zadań. Dłuższy interwał zmniejsza obciążenie w tle, ale odpowiednio spowalnia reguły dla nowych procesów i próbkowanie historii."
+    },
+    "tray": {
+      "title": "Odświeżanie w zasobniku",
+      "desc": "Dotyczy działania w tle, gdy okno jest zamknięte lub ukryte w zasobniku, a nie zminimalizowane. Dłuższy interwał zmniejsza obciążenie w tle, ale odpowiednio spowalnia reguły dla nowych procesów i próbkowanie historii."
+    },
+    "background": {
+      "error": "Nie można zapisać częstotliwości odświeżania: {error}",
+      "fastHint": "Interwały krótsze niż 5 sekund zwiększają użycie CPU w tle i pobór mocy."
+    },
+    "releaseHidden": {
+      "title": "Zwalniaj pamięć po ukryciu",
+      "desc": "Gdy okno jest przez ten czas zminimalizowane lub w zasobniku, Argus zwalnia pamięć wykresów. Ponowne otwarcie okna może wtedy chwilę potrwać.",
+      "option": "Po {minutes} min",
+      "never": "Nigdy"
+    },
+    "byteUnit": {
+      "title": "Jednostki bajtów",
+      "desc": "Jednostki pamięci, pojemności, szybkości transferu i innych wartości w bajtach. Szybkości w bitach zawsze używają wielokrotności 1000.",
+      "iec": "Binarne IEC (1 MiB = 1024 KiB)",
+      "si": "Dziesiętne SI (1 MB = 1000 KB)",
+      "traditional": "Tradycyjne (1 MB = 1024 KB)"
+    },
+    "netUnit": {
+      "title": "Jednostka szybkości sieci",
+      "desc": "Bajty odpowiadają jednostkom szybkości dysków; bity odpowiadają szybkościom łącza kart sieciowych i ofertom internetowym."
+    },
+    "history": {
+      "title": "Zapisuj historię",
+      "on": "Zwykle co 5 sekund zapisuje użycie zasobów i najbardziej obciążające procesy. Dane pozostają na tym komputerze.",
+      "off": "Wyłączone. Istniejące zapisy są nadal usuwane zgodnie z limitami przechowywania; można je też wyczyścić teraz.",
+      "error": "Nie można zmienić ustawienia historii: {error}",
+      "saved": "Zapisana historia",
+      "counting": "Obliczanie…",
+      "size": "Zajmuje {size}.",
+      "sizeSince": "Zajmuje {size}, zapisy od {date}.",
+      "empty": "Brak zapisów.",
+      "clear": "Wyczyść",
+      "confirm": {
+        "title": "Wyczyścić historię?",
+        "body": "Cała zapisana historia ({size}) zostanie usunięta. Tej operacji nie można cofnąć."
+      },
+      "cleared": "Wyczyszczono historię.",
+      "clearError": "Nie można wyczyścić historii: {error}",
+      "record": {
+        "title": "Co zapisywać",
+        "desc": "Odczyty wymagające usługi uprzywilejowanej są zapisywane, gdy usługa jest dostępna.",
+        "always": "Odczyty systemowe",
+        "alwaysDesc": "Łączne wartości CPU, pamięci, dysków, sieci, GPU i baterii",
+        "alwaysBadge": "Zawsze zapisywane",
+        "cpuExtra": "Procesor",
+        "cpuExtraDesc": "Czas jądra, szybkość, moc pakietu",
+        "sensors": "Czujniki",
+        "sensorsDesc": "Temperatura CPU, napięcie rdzeni, obroty wentylatorów i temperatury urządzeń",
+        "memoryDetail": "Szczegóły pamięci",
+        "memoryDetailDesc": "Zadeklarowana, podręczna, skompresowana, pula stronicowana i niestronicowana",
+        "counts": "Liczniki systemowe",
+        "countsDesc": "Procesy, wątki, dojścia",
+        "disks": "Każdy dysk",
+        "disksDesc": "Szybkości odczytu i zapisu, czas aktywności, średni czas odpowiedzi",
+        "nics": "Każda karta sieciowa",
+        "nicsDesc": "Szybkości odbierania i wysyłania",
+        "gpus": "Każdy GPU",
+        "gpusDesc": "Użycie, dedykowana pamięć GPU, moc",
+        "batteryDetail": "Szczegóły baterii",
+        "batteryDetailDesc": "Napięcie i temperatura",
+        "processDisk": "Procesy: dysk",
+        "processDiskDesc": "Szybkości odczytu i zapisu na dysku każdego zapisywanego procesu",
+        "processNetwork": "Procesy: sieć",
+        "processNetworkDesc": "Szybkości wysyłania i odbierania każdego zapisywanego procesu",
+        "processGpu": "Procesy: pamięć GPU i liczniki",
+        "processGpuDesc": "Dedykowana pamięć GPU, wątki, dojścia",
+        "processes": "Procesy na zapis",
+        "processesDesc": "Więcej procesów to pełniejsze rankingi zakresów, ale większe zapisy",
+        "processes20": "Około 20 (domyślnie)",
+        "processes40": "Około 40",
+        "processes0": "Wszystkie aktywne procesy",
+        "estimate": "Przy tym wyborze pełny dzień zapisu zajmuje około {size}."
+      },
+      "limit": {
+        "title": "Limity przechowywania",
+        "time": "Czas",
+        "space": "Miejsce",
+        "none": "Bez limitu",
+        "year": "1 rok",
+        "days": {
+          "one": "{count} dzień",
+          "few": "{count} dni",
+          "many": "{count} dni",
+          "other": "{count} dnia"
+        },
+        "desc": "Gdy ustawiono oba, obowiązuje ten, który zostanie osiągnięty pierwszy; najpierw usuwane są najstarsze dni.",
+        "estimate": {
+          "one": "Przy bieżącym zapisie przechowywany jest około {count} dzień ({by}, około {size}).",
+          "few": "Przy bieżącym zapisie przechowywane są około {count} dni ({by}, około {size}).",
+          "many": "Przy bieżącym zapisie przechowywanych jest około {count} dni ({by}, około {size}).",
+          "other": "Przy bieżącym zapisie przechowywane jest około {count} dnia ({by}, około {size})."
+        },
+        "byTime": "ogranicza czas",
+        "bySpace": "ogranicza miejsce",
+        "unbounded": "Bez obu limitów historia stale rośnie.",
+        "confirmTitle": "Obniżyć limit przechowywania?",
+        "confirmBody": "Historia przekraczająca nowy limit zostanie usunięta, zaczynając od najstarszych dni. Tej operacji nie można cofnąć.",
+        "apply": "Zastosuj"
+      },
+      "detail": {
+        "title": "Szczegółowość starszych zapisów",
+        "full": "Zachowaj wszystkie zapisy 5-sekundowe",
+        "minute7": "Jeden na minutę po 7 dniach",
+        "minute30": "Jeden na minutę po 30 dniach",
+        "mergedDesc": "Scalone dni zachowują średnią, szczyt i najbardziej obciążające procesy każdej minuty, zajmując około jednej ósmej miejsca.",
+        "confirmTitle": "Scalić starsze zapisy?",
+        "confirmBody": {
+          "one": "Zapisy starsze niż {count} dzień zostaną scalone do jednego na minutę, z zachowaniem tylko średnich, szczytów i najbardziej obciążających procesów. Tej operacji nie można cofnąć.",
+          "few": "Zapisy starsze niż {count} dni zostaną scalone do jednego na minutę, z zachowaniem tylko średnich, szczytów i najbardziej obciążających procesów. Tej operacji nie można cofnąć.",
+          "many": "Zapisy starsze niż {count} dni zostaną scalone do jednego na minutę, z zachowaniem tylko średnich, szczytów i najbardziej obciążających procesów. Tej operacji nie można cofnąć.",
+          "other": "Zapisy starsze niż {count} dni zostaną scalone do jednego na minutę, z zachowaniem tylko średnich, szczytów i najbardziej obciążających procesów. Tej operacji nie można cofnąć."
+        },
+        "merge": "Scal"
+      },
+      "place": {
+        "title": "Lokalizacja",
+        "default": "(domyślna)",
+        "open": "Otwórz",
+        "change": "Zmień…",
+        "pick": "Wybierz folder na historię",
+        "reset": "Przywróć domyślną",
+        "new": "Nowa lokalizacja",
+        "records": "Przenieś też istniejące zapisy ({size}); w przeciwnym razie zapis w nowej lokalizacji zacznie się od nowa",
+        "pause": "Na czas przenoszenia zapis jest wstrzymywany, a potem wznawiany.",
+        "moveAndChange": "Przenieś i zmień",
+        "changeOnly": "Zmień lokalizację",
+        "moved": "Zmieniono lokalizację historii.",
+        "leftBehind": {
+          "one": "Zmieniono lokalizację historii. {count} pliku nie udało się usunąć z poprzedniej lokalizacji; można go usunąć ręcznie: {dir}",
+          "few": "Zmieniono lokalizację historii. {count} plików nie udało się usunąć z poprzedniej lokalizacji; można je usunąć ręcznie: {dir}",
+          "many": "Zmieniono lokalizację historii. {count} plików nie udało się usunąć z poprzedniej lokalizacji; można je usunąć ręcznie: {dir}",
+          "other": "Zmieniono lokalizację historii. {count} plików nie udało się usunąć z poprzedniej lokalizacji; można je usunąć ręcznie: {dir}"
+        }
+      },
+      "part": "{name} {size}",
+      "parts": {
+        "system": "Odczyty systemowe",
+        "processes": "Procesy",
+        "watch": "Obserwacje"
+      }
+    },
+    "monitorPace": {
+      "desktop": "Monitor na pulpicie jest włączony: ten interwał nie obowiązuje, a próbkowanie odbywa się co {seconds} s.",
+      "taskbar": "Monitor na pasku zadań jest włączony: ten interwał nie obowiązuje, a próbkowanie odbywa się co {seconds} s.",
+      "both": "Monitory na pulpicie i pasku zadań są włączone: ten interwał nie obowiązuje, a próbkowanie odbywa się co {seconds} s."
+    }
+  },
+  "rules": {
+    "title": "Ustaw priorytet lub tryb wydajności przy uruchamianiu programu",
+    "desc": "Zapisane reguły od razu obejmują działające procesy. Regułę można też dodać, klikając proces na liście prawym przyciskiem i wybierając Dodaj regułę.",
+    "placeholder": "Nazwa programu, np. chrome.exe",
+    "add": "Dodaj",
+    "exists": "Reguła dla {name} już istnieje.",
+    "error": "Nie można zapisać reguł: {error}",
+    "priority": {
+      "label": "Priorytet dla {name}",
+      "keep": "Zachowaj priorytet",
+      "option": "Priorytet: {priority}"
+    },
+    "efficiency": {
+      "label": "Tryb wydajności dla {name}",
+      "keep": "Zachowaj tryb wydajności",
+      "on": "Tryb wydajności włączony",
+      "off": "Tryb wydajności wyłączony"
+    },
+    "toggle": "Włącz regułę dla {name}",
+    "delete": "Usuń regułę",
+    "deleteLabel": "Usuń regułę dla {name}",
+    "summary": {
+      "noAction": "Wybierz priorytet lub tryb wydajności do zastosowania.",
+      "disabled": "Wyłączona.",
+      "notSeen": "Program nie został jeszcze wykryty.",
+      "applied": {
+        "one": "Zastosowano do {count} procesu",
+        "few": "Zastosowano do {count} procesów",
+        "many": "Zastosowano do {count} procesów",
+        "other": "Zastosowano do {count} procesów"
+      },
+      "denied": {
+        "one": "{count} proces odmówił dostępu; włącz usługę uprzywilejowaną",
+        "few": "{count} procesy odmówiły dostępu; włącz usługę uprzywilejowaną",
+        "many": "{count} procesów odmówiło dostępu; włącz usługę uprzywilejowaną",
+        "other": "{count} procesów odmówiło dostępu; włącz usługę uprzywilejowaną"
+      },
+      "failed": {
+        "one": "Nie można zastosować do {count} procesu; sprawdź stan usługi uprzywilejowanej i zapisz reguły ponownie",
+        "few": "Nie można zastosować do {count} procesów; sprawdź stan usługi uprzywilejowanej i zapisz reguły ponownie",
+        "many": "Nie można zastosować do {count} procesów; sprawdź stan usługi uprzywilejowanej i zapisz reguły ponownie",
+        "other": "Nie można zastosować do {count} procesów; sprawdź stan usługi uprzywilejowanej i zapisz reguły ponownie"
+      },
+      "separator": ". ",
+      "sentence": "{parts}."
+    }
+  },
+  "update": {
+    "error": "Nie można zapisać ustawień aktualizacji: {error}",
+    "status": {
+      "loading": "Odczytywanie stanu aktualizacji…",
+      "disabled": "Aktualizacje nie są sprawdzane",
+      "idle": "Nie sprawdzano jeszcze aktualizacji",
+      "checking": "Sprawdzanie aktualizacji…",
+      "upToDate": "Argus jest aktualny",
+      "available": "Dostępna nowa wersja: {version}",
+      "downloading": "Pobieranie {version}",
+      "downloadingPercent": "Pobieranie {version} · {percent}%",
+      "ready": "Argus {version} jest gotowy",
+      "installing": "Uruchamianie instalatora {version}…",
+      "error": "Aktualizacja nie powiodła się"
+    },
+    "current": "Bieżąca wersja {version} · {build}",
+    "detail": {
+      "ready": "Instalacja wymaga uprawnień administratora. Na czas instalacji Argus zakończy działanie, a potem uruchomi się ponownie.",
+      "downloaded": "Pobrano {received} z {source}.",
+      "downloadedOf": "Pobrano {received} z {total} (źródło: {source}).",
+      "checked": "Ostatnie sprawdzenie: {time}.",
+      "checkedFrom": "Ostatnie sprawdzenie: {time}, źródło: {source}.",
+      "source": "Aktualizacje pochodzą z GitHub Releases lub oficjalnego serwera lustrzanego Argus. Przed instalacją Argus weryfikuje podpis instalatora."
+    },
+    "restart": "Uruchom ponownie i zaktualizuj",
+    "download": "Pobierz",
+    "check": "Sprawdź aktualizacje",
+    "auto": {
+      "title": "Automatycznie sprawdzaj aktualizacje",
+      "desc": "Sprawdza raz dziennie. Nowe wersje są pobierane w tle i instalowane dopiero po potwierdzeniu."
+    },
+    "whatsNew": {
+      "title": "Pokaż nowości po aktualizacji",
+      "desc": "Po wyłączeniu tylko powiadomienie w prawym dolnym rogu informuje o aktualizacji programu Argus.",
+      "view": "Zobacz zmiany w tej wersji"
+    },
+    "channel": {
+      "label": "Kanał aktualizacji",
+      "desc": "Kanał beta wcześniej otrzymuje nowe funkcje, ale może być mniej stabilny. Po przejściu z kanału beta na stabilny Argus zaktualizuje się dopiero, gdy wersja stabilna będzie nowsza od bieżącej.",
+      "stable": "Stabilny",
+      "beta": "Beta"
+    },
+    "route": {
+      "label": "Źródło pobierania",
+      "desc": "Serwery proxy GitHub prowadzą inne podmioty, które widzą adres IP tego komputera i pobierane pliki. Instalatory muszą przejść weryfikację podpisu i wersji.",
+      "auto": "Automatycznie (GitHub, oficjalny serwer lustrzany, potem proxy)",
+      "direct": "Tylko GitHub",
+      "proxy": "Tylko proxy GitHub"
+    },
+    "proxy": {
+      "label": "Proxy GitHub",
+      "fallback": "Jeśli GitHub i oficjalny serwer lustrzany są niedostępne, Argus próbuje użyć tego proxy, a potem pozostałych wbudowanych.",
+      "only": "Wszystkie żądania aktualizacji przechodzą przez to proxy.",
+      "custom": "Niestandardowe…"
+    },
+    "custom": {
+      "title": "Niestandardowe proxy",
+      "desc": "Prefiks dodawany przed adresami GitHub. Musi używać https, np. https://example.com/.",
+      "label": "Adres URL niestandardowego proxy",
+      "save": "Zapisz"
+    },
+    "star": {
+      "title": "Przypomnienie o gwiazdce",
+      "desc": "Raz dziennie pokazuje w prawym dolnym rogu okna kartę z prośbą o gwiazdkę w serwisie GitHub."
+    },
+    "notify": {
+      "title": "Powiadamiaj o dostępnych aktualizacjach",
+      "desc": "Gdy okno jest ukryte w zasobniku lub nie jest na pierwszym planie, o nowej wersji informuje powiadomienie systemu Windows. Kliknij je, aby zobaczyć nowości. Po wyłączeniu informacja pojawia się tylko w oknie.",
+      "manual": "Automatyczne sprawdzanie aktualizacji jest wyłączone: informacja o nowej wersji pojawi się dopiero po kliknięciu Sprawdź aktualizacje.",
+      "trayHidden": "Ikona w zasobniku jest ukryta: informacja o nowej wersji pojawi się po otwarciu okna."
+    }
+  },
+  "about": {
+    "tagline": "Szybki, nowoczesny menedżer zadań Windows z bogatym zestawem informacji.",
+    "admin": "Działa jako administrator.",
+    "service": "Działa jako użytkownik standardowy. Usługa uprzywilejowana jest połączona i wykonuje czynności wymagające uprawnień administratora.",
+    "standard": "Działa jako użytkownik standardowy. Informacje i czynności dotyczące niektórych procesów systemowych są ograniczone.",
+    "whatsNew": "Co nowego",
+    "quit": "Zakończ Argus",
+    "support": "Projekt i pomoc",
+    "links": {
+      "website": {
+        "title": "Witryna Argus",
+        "download": "Pobieranie",
+        "guide": "Podręcznik użytkownika",
+        "changelog": "Lista zmian"
+      },
+      "repository": {
+        "title": "Repozytorium GitHub",
+        "issues": "Zgłoszenia",
+        "discussions": "Dyskusje",
+        "releases": "Wydania"
+      }
+    },
+    "onboarding": {
+      "title": "Przewodnik powitalny",
+      "desc": "Przejdź ponownie przez najważniejsze ustawienia i wskazówki.",
+      "open": "Otwórz przewodnik"
+    },
+    "community": {
+      "title": "Opinie i społeczność",
+      "groupTitle": "Grupa QQ (chińska)",
+      "desc": "Dołącz do grupy QQ {group}, aby zgłaszać problemy, proponować funkcje i dzielić się doświadczeniami (po chińsku).",
+      "join": "Dołącz do grupy QQ",
+      "copy": "Kopiuj numer grupy",
+      "number": "numer grupy"
+    },
+    "channel": {
+      "title": "Kanał Telegram",
+      "desc": "Dołącz do kanału Telegram {channel}, aby otrzymywać informacje o wydaniach i projekcie.",
+      "join": "Dołącz do kanału",
+      "copy": "Kopiuj link",
+      "link": "link do kanału"
+    },
+    "license": {
+      "title": "Licencja",
+      "desc": "Argus to wolne oprogramowanie wydane na licencji GNU Affero General Public License w wersji 3 lub dowolnej późniejszej (AGPL-3.0-or-later). Można je rozpowszechniać i modyfikować na warunkach tej licencji. Argus jest dostarczany bez żadnej gwarancji.",
+      "view": "Wyświetl licencję"
+    },
+    "notices": {
+      "title": "Składniki innych firm",
+      "view": "Wyświetl informacje",
+      "dialog": "Informacje o składnikach innych firm"
+    },
+    "log": {
+      "title": "Dziennik",
+      "desc": "Dzienniki diagnostyczne pozostają na tym komputerze i nie zawierają wierszy polecenia, poświadczeń ani zawartości plików. Dołącz dziennik do zgłoszenia problemu; przed publicznym udostępnieniem sprawdź, czy ścieżki nie zawierają nazw użytkowników.",
+      "open": "Otwórz folder dzienników"
+    },
+    "diagnostics": {
+      "title": "Informacje diagnostyczne",
+      "desc": "Kopiuje bieżącą wersję, stan działania, ustawienia sprzętu i ekranu do wklejenia w zgłoszeniu problemu.",
+      "copy": "Kopiuj informacje diagnostyczne",
+      "unknown": "Nieznane",
+      "version": "Pełna wersja programu Argus",
+      "windows": "Wersja systemu Windows",
+      "build": "Typ kompilacji",
+      "installation": "Instalacja",
+      "installed": "Wersja zainstalowana",
+      "portable": "Wersja przenośna",
+      "source": "Kompilacja deweloperska",
+      "permission": "Bieżące uprawnienia",
+      "administrator": "Administrator",
+      "standard": "Użytkownik standardowy",
+      "sampleTime": "Czas migawki (UTC)",
+      "cpuCores": "Rdzenie / wątki CPU",
+      "display": "Bieżąca rozdzielczość ekranu",
+      "window": "Obszar roboczy okna",
+      "systemScale": "Skalowanie systemu Windows",
+      "fontSize": "Rozmiar czcionki",
+      "language": "Język interfejsu",
+      "refresh": "Interwał odświeżania na pierwszym planie",
+      "paused": "Próbkowanie wstrzymane",
+      "sensorReadings": "Stan czujników w migawce",
+      "row": "{name}: {value}"
+    },
+    "discord": {
+      "title": "Oficjalny serwer Discord",
+      "join": "Dołącz do serwera",
+      "link": "link z zaproszeniem na Discord"
+    }
+  },
+  "sensors": {
+    "title": "Czujniki jądra",
+    "desc": "Odczytuje temperaturę CPU, taktowanie i napięcie poszczególnych rdzeni, limity mocy oraz obroty wentylatorów płyty głównej (wymaga sterownika PawnIO; wyłączenie nie odinstalowuje sterownika).",
+    "off": "Wyłączone; czujniki systemu Windows pozostają dostępne.",
+    "resume": "Konfiguracja PawnIO nie została ukończona. Inne aplikacje też mogą utracić odczyty czujników. Po ponownym uruchomieniu systemu Windows włącz czujniki jądra jeszcze raz.",
+    "driver": "Witryna PawnIO",
+    "repair": "Napraw sterownik",
+    "preparing": "Przygotowywanie sterownika. Potwierdź monit administratora, jeśli się pojawi; przy pierwszej instalacji pobierany jest pakiet.",
+    "needService": "Najpierw zainstaluj usługę uprzywilejowaną, a potem włącz tę opcję.",
+    "driverUnavailable": "Sterownik PawnIO jest niedostępny lub brak do niego dostępu. Kliknij „Napraw sterownik”, aby go sprawdzić, zainstalować ponownie lub uruchomić.",
+    "moduleRejected": "PawnIO odrzucił moduł czujników. Kliknij „Napraw sterownik”, aby sprawdzić lub zaktualizować oficjalny sterownik.",
+    "portableConfirm": {
+      "title": "Włączyć czujniki jądra w wersji przenośnej?",
+      "body": "Włączenie czujników jądra w razie potrzeby instaluje współdzielony sterownik systemowy PawnIO. Mogą go używać inne monitory sprzętu, więc wyłączenie tej opcji lub usunięcie pliku wersji przenośnej nie usunie PawnIO; jeśli nie jest już potrzebny, odinstaluj go osobno w sekcji Ustawienia systemu Windows → Aplikacje.",
+      "confirm": "Kontynuuj"
+    }
+  },
+  "administrator": {
+    "title": "Uruchom jako administrator",
+    "allow": "Zezwalaj na uruchamianie jako administrator",
+    "desc": "Autoryzuj raz, aby program Argus uruchamiał się jako administrator przy logowaniu, ze skrótów i w miejsce Menedżera zadań.",
+    "authorized": "Autoryzowano",
+    "off": "Wyłączone",
+    "busy": "W toku",
+    "repair": "Napraw autoryzację",
+    "currentAdmin": "Bieżący proces: administrator",
+    "currentStandard": "Bieżący proces: standardowe uprawnienia",
+    "restart": "Po przełączeniu Argus uruchomi się ponownie z zachowaniem ustawień i historii.",
+    "afterOnboarding": "Po autoryzacji kontynuuj konfigurację. Po jej zakończeniu Argus uruchomi się ponownie z wybranymi uprawnieniami.",
+    "portableConfirm": {
+      "title": "Włączyć uruchamianie jako administrator w wersji przenośnej?",
+      "body": "Zostanie zarejestrowany trwały wpis w Harmonogramie zadań i utworzona chroniona kopia w folderze Program Files\\Argus Privileged. Wersja przenośna nie ma wpisu odinstalowywania w systemie Windows; przed przeniesieniem lub usunięciem tego pliku wyłącz tę opcję lub użyj opcji „Wyczyść składniki systemowe”. Do codziennego użytku zalecany jest instalator.",
+      "confirm": "Włącz mimo to"
+    }
+  },
+  "appearance": {
+    "scaleTitle": "Skala interfejsu",
+    "scaleDesc": "Zmienia rozmiar tekstu, ikon i kontrolek od 80% do 150%.",
+    "fontTitle": "Rozmiar czcionki",
+    "fontDesc": "Podstawowy rozmiar czcionki: 11–20 px. Nagłówki i tekst dodatkowy skalują się proporcjonalnie.",
+    "familyTitle": "Czcionka interfejsu",
+    "familyDesc": "Używana w całym interfejsie. Znaki, których brakuje w czcionce, są wyświetlane czcionkami systemowymi.",
+    "monoTitle": "Czcionka o stałej szerokości",
+    "monoDesc": "Używana w ścieżkach, wierszach polecenia, adresach sieciowych i portach.",
+    "fontDefault": "Domyślna ({name})",
+    "fontMissing": "Czcionka {name} nie jest zainstalowana. Używana jest czcionka domyślna.",
+    "fontUnsuitable": "Czcionka {name} nie może wyświetlić tekstu interfejsu. Używana jest czcionka domyślna.",
+    "reset": "Resetuj",
+    "saveFailed": "Nie można zapisać preferencji interfejsu. Sprawdź, czy folder konfiguracji pozwala na zapis."
+  },
+  "leaks": {
+    "title": "Alerty o wyciekach zasobów",
+    "desc": "Oznacza na stronie Procesy programy, z których prawdopodobnie wyciekają dojścia lub procesy.",
+    "restore": {
+      "one": "Przywróć {count} ignorowany program",
+      "few": "Przywróć {count} ignorowane programy",
+      "many": "Przywróć {count} ignorowanych programów",
+      "other": "Przywróć {count} ignorowanych programów"
+    }
+  },
+  "ai": {
+    "title": "Zezwalaj na dostęp klientów AI",
+    "desc": "Klienci AI na tym komputerze mogą odczytywać procesy, wydajność, historię, usługi i elementy autostartu przez MCP. Nie mogą kończyć procesów ani zmieniać ustawień.",
+    "scope": "Pomijane są wiersze polecenia, nazwy kont, połączenia sieciowe i adresy; foldery użytkownika w ścieżkach są pokazywane jako zmienne środowiskowe.",
+    "guide": "Przewodnik",
+    "error": "Nie można zapisać ustawienia: {error}",
+    "state": {
+      "on": "Wł.",
+      "off": "Wył.",
+      "failed": "Błąd",
+      "checking": "Sprawdzanie"
+    },
+    "status": {
+      "title": "Stan dostępu",
+      "off": "Wyłączone; klienci AI nie mogą się połączyć.",
+      "waiting": "Oczekiwanie na połączenie klienta AI.",
+      "last": "Ostatni dostęp: {client}, {time}",
+      "unknownClient": "klient AI",
+      "failed": "Nie można utworzyć lokalnego potoku (błąd {code}). Wyłącz i ponownie włącz ustawienie, aby spróbować jeszcze raz."
+    },
+    "client": {
+      "title": "Konfiguracja klienta",
+      "desc": "Dodaj to polecenie do ustawień MCP klienta AI (stdio). Argus musi działać, gdy klient odczytuje dane.",
+      "copyConfig": "Kopiuj konfigurację",
+      "copyCommand": "Kopiuj polecenie",
+      "config": "konfiguracja MCP",
+      "command": "polecenie"
+    },
+    "prompt": {
+      "title": "Niech klient AI skonfiguruje to sam",
+      "desc": "Skopiuj tę instrukcję i wyślij ją klientowi AI, który może uruchamiać polecenia lub edytować pliki; klient doda program Argus do własnej konfiguracji MCP.",
+      "copy": "Kopiuj instrukcję",
+      "what": "instrukcja",
+      "text": "Dodaj Argus jako lokalny serwer MCP (nazwa argus, transport stdio, polecenie `{program}`, argumenty `{args}`) do konfiguracji MCP tego klienta AI i wyjaśnij, jak ją przeładować, aby zmiana zaczęła obowiązywać."
+    }
+  },
+  "fonts": {
+    "monoDesc": "Wybierz czcionkę ścieżek, wierszy polecenia i adresów sieciowych. Lista zawiera tylko czcionki o stałej szerokości.",
+    "search": "Szukaj czcionek",
+    "loading": "Odczytywanie zainstalowanych czcionek…",
+    "noMatch": "Brak pasujących czcionek",
+    "sampleTitle": "Procesy i wydajność",
+    "sample": "Śledź na bieżąco procesy, wydajność i historię oraz znajduj programy, które zużywają zasoby.",
+    "lacksScript": "W tej czcionce brakuje części znaków języka interfejsu. Są one wyświetlane czcionkami systemowymi.",
+    "proportionalDigits": "Cyfry tej czcionki mają różną szerokość, więc zmieniające się odczyty mogą przesuwać się w bok.",
+    "notMonospaced": "Ta czcionka nie ma stałej szerokości, więc znaki ścieżek i adresów nie układają się w kolumny.",
+    "apply": "Zastosuj"
+  },
+  "unread": {
+    "title": "Nie można odczytać pliku ustawień",
+    "notice": "Ta sesja używa ustawień domyślnych i nie zapisze zmian; historia, skrót klawiaturowy i sprawdzanie aktualizacji są wstrzymane. Zamknij program, który używa pliku, i uruchom ponownie Argus, aby przywrócić ustawienia."
+  },
+  "search": {
+    "placeholder": "Szukaj ustawień",
+    "noMatch": "Brak pasujących ustawień"
+  },
+  "transfer": {
+    "title": "Plik konfiguracji",
+    "desc": "Wyeksportuj ustawienia i preferencje interfejsu do pliku, aby zaimportować je na innym komputerze lub po ponownej instalacji. Po zaimportowaniu Argus uruchomi się ponownie.",
+    "excluded": "Nie obejmuje historii ani elementów zależnych od komputera (uruchamianie przy logowaniu, uprawnienia, dostęp AI, GPU, foldery i położenia okien).",
+    "export": "Eksportuj…",
+    "import": "Importuj…",
+    "filter": "Konfiguracja programu Argus",
+    "fileStem": "Argus-konfiguracja",
+    "exported": "Wyeksportowano plik konfiguracji.",
+    "confirm": {
+      "title": "Importuj konfigurację",
+      "body": "Zastąpi to bieżące ustawienia i preferencje interfejsu oraz ponownie uruchomi program Argus.\n\nWyeksportowano z Argus {version}, {time}",
+      "action": "Importuj i uruchom ponownie"
+    },
+    "error": {
+      "export": "Nie można wyeksportować pliku konfiguracji: {error}",
+      "read": "Nie można odczytać pliku konfiguracji: {error}",
+      "tooLarge": "Plik konfiguracji przekracza 4 MiB i nie można go zaimportować.",
+      "notConfig": "Wybrany plik nie jest plikiem konfiguracji programu Argus.",
+      "newerVersion": "Ten plik konfiguracji wyeksportowała nowsza wersja programu Argus. Najpierw zaktualizuj program Argus.",
+      "corrupt": "Plik konfiguracji jest uszkodzony i nie można go zaimportować.",
+      "apply": "Nie można zaimportować konfiguracji: {error}",
+      "restart": "Zaimportowano konfigurację, ale nie można ponownie uruchomić programu Argus: {error}"
+    }
+  },
+  "confirmEnd": {
+    "title": "Potwierdzaj zakończenie zadania"
+  },
+  "portable": {
+    "useInstaller": "Pobierz instalator"
+  },
+  "portableCleanup": {
+    "title": "Usuń wersję przenośną",
+    "desc": "Przed usunięciem samodzielnego pliku wykonywalnego przywróć w jednym kroku Menedżer zadań, odinstaluj usługę uprzywilejowaną oraz usuń zaplanowane zadanie i wpis autostartu.",
+    "activeSummary": "Obecnie aktywne: {items}. Wyczyść te elementy przed usunięciem pliku, aby nie pozostawić usług ani niedziałających skrótów Menedżera zadań.",
+    "cleanSummary": "Żadne składniki systemowe nie są aktywne. Możesz od razu zakończyć program i usunąć plik wykonywalny.",
+    "open": "Wyczyść składniki systemowe",
+    "dialogTitle": "Wyczyść składniki systemowe wersji przenośnej",
+    "dialogLead": "Aktywne elementy systemowe zostaną przywrócone i usunięte w bezpiecznej kolejności (w razie potrzeby pojawi się jeden monit administratora):",
+    "sharedScope": "Zastąpienie Menedżera zadań i usługa uprzywilejowana dotyczą całego komputera, więc zostaną usunięte, nawet jeśli włączyło je inne konto lub zainstalowany program Argus. Uruchamianie jako administrator i przy logowaniu zostanie wyczyszczone tylko dla tego konta.",
+    "statusWillRestore": "Zostanie przywrócony Menedżer zadań Windows",
+    "statusWillUninstall": "Usługa i chronione pliki zostaną zatrzymane i usunięte",
+    "statusWillRemove": "Zostanie usunięte",
+    "statusDeletePending": "Oczekiwanie, aż system Windows dokończy usuwanie",
+    "statusNotEnabled": "Niewłączone",
+    "statusChecking": "Sprawdzanie…",
+    "statusUnknown": "Nie można sprawdzić",
+    "pawnioNote": "Współdzielony sterownik PawnIO nie jest tu usuwany; jeśli nie używa go inne oprogramowanie, odinstaluj go osobno w sekcji Ustawienia systemu Windows → Aplikacje.",
+    "openApps": "Otwórz ustawienia aplikacji",
+    "deleteData": "Usuń też ustawienia, historię i dzienniki diagnostyczne",
+    "deleteDataHint": "Trwale usuwa foldery konfiguracji i historii tego konta.",
+    "run": "Wyczyść",
+    "running": "Czyszczenie składników systemowych; potwierdź monit administratora, jeśli się pojawi…",
+    "doneTitle": "Wyczyszczono składniki systemowe",
+    "doneBody": "Możesz teraz zakończyć program Argus i usunąć plik wykonywalny wersji przenośnej.",
+    "doneDeletePending": "Usługa uprzywilejowana jest oznaczona do usunięcia i zniknie po zamknięciu programów, które ją sprawdzają, lub po ponownym uruchomieniu systemu Windows. Możesz teraz zakończyć program i usunąć plik wykonywalny wersji przenośnej.",
+    "doneCopyLocked": "Usunięto usługę, zaplanowane zadanie i zastąpienie Menedżera zadań; działająca chroniona kopia zostanie usunięta przy następnym uruchomieniu systemu Windows. Możesz teraz zakończyć program i usunąć plik wykonywalny wersji przenośnej.",
+    "doneDataLeft": "Niektóre pliki w tych folderach danych są nadal używane i można je usunąć po zakończeniu programu Argus: {paths}",
+    "nothingToClean": "Żadne składniki systemowe nie wymagają czyszczenia. Możesz od razu zakończyć program i usunąć plik wykonywalny.",
+    "uncertain": "Nie udało się sprawdzić niektórych składników systemowych. Uruchom czyszczenie przed usunięciem pliku; sprawdzi je ponownie i usunie te, które są nadal aktywne.",
+    "revealAndQuit": "Pokaż plik i zakończ",
+    "quitOnly": "Zakończ Argus",
+    "failed": "Czyszczenie nie powiodło się: {error}"
+  },
+  "nameMarks": {
+    "title": "Oznaczenia obok nazw",
+    "desc": "Po nazwie na stronach Procesy i Historia oznacza stan programu i jego rodzaj.",
+    "hung": "Programy, które nie odpowiadają",
+    "hungDesc": "Gdy okno procesu przestaje odpowiadać. Nie dotyczy wstrzymanych procesów.",
+    "x86": "Programy 32-bitowe",
+    "elevated": "Działające jako administrator",
+    "elevatedDesc": "Tylko procesy w sesji użytkownika, które nie są procesami systemowymi.",
+    "signature": "Podpis cyfrowy",
+    "signatureDesc": "Oznacza programy niepodpisane lub z nieprawidłowym podpisem. Po wyłączeniu podpisy są sprawdzane tylko wtedy, gdy widoczna jest kolumna Podpis cyfrowy lub otwarte są szczegóły.",
+    "summary": "Włączone: {on} z {total}"
+  }
+}

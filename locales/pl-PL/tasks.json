@@ -1,0 +1,73 @@
+{
+  "title": "Uruchom nowe zadanie",
+  "description": "Otwórz aplikację, folder lub dokument. Można podać argumenty uruchomienia.",
+  "command": "Otwórz",
+  "placeholder": "explorer.exe lub ścieżka aplikacji",
+  "browse": "Przeglądaj…",
+  "administrator": "Uruchom jako administrator",
+  "administratorHint": "Przed uruchomieniem wymagana jest autoryzacja systemu Windows.",
+  "run": "Uruchom",
+  "running": "Uruchamianie…",
+  "waiting": "Oczekiwanie, aż system Windows uruchomi zadanie lub poprosi o autoryzację.",
+  "started": "Przesłano nowe zadanie.",
+  "code": "Kod błędu: {code}",
+  "explorer": {
+    "title": "Uruchom ponownie Eksploratora Windows",
+    "restart": "Uruchom ponownie",
+    "confirm": "Pulpit i pasek zadań na chwilę znikną. Może to wpłynąć na okna Eksploratora i trwające operacje na plikach.",
+    "restarting": "Ponowne uruchamianie Eksploratora Windows…",
+    "done": "Eksplorator Windows został ponownie uruchomiony. Pulpit i pasek zadań są gotowe.",
+    "recover": "Uruchom Eksploratora Windows",
+    "errorCode": "{error} ({code})",
+    "error": {
+      "stale": "Eksplorator Windows zakończył działanie lub uległ zmianie. Odśwież listę i spróbuj ponownie.",
+      "unsupported": "To wystąpienie Eksploratora nie obsługuje bezpiecznego ponownego uruchomienia. Nie zostało zamknięte.",
+      "permission": "Brak dostępu do Eksploratora bieżącego pulpitu. Nie został zamknięty.",
+      "prepare": "Nie można przygotować środowiska ponownego uruchomienia Eksploratora. Nie został zamknięty.",
+      "shutdown": "Eksplorator Windows nie dokończył ponownego uruchamiania. Spróbuj za chwilę.",
+      "restore": "Eksplorator Windows nie wrócił do działania. Wybierz Uruchom Eksploratora Windows, aby otworzyć go ponownie.",
+      "busy": "Eksplorator Windows jest już uruchamiany ponownie. Spróbuj za chwilę."
+    }
+  },
+  "error": {
+    "invalid": "Wprowadź prawidłową nazwę aplikacji, ścieżkę lub polecenie, maksymalnie 8192 znaki.",
+    "emptyUser": "Wprowadź prawidłową nazwę użytkownika docelowego (np. DOMAIN\\User lub konto lokalne).",
+    "cancelled": "Autoryzacja systemu Windows została anulowana. Zadanie nie zostało uruchomione.",
+    "notFound": "Nie znaleziono aplikacji lub ścieżki. Sprawdź wpis lub wybierz Przeglądaj.",
+    "accessDenied": "System Windows odmówił uruchomienia. Sprawdź uprawnienia dostępu.",
+    "logonFailed": "Nazwa użytkownika lub hasło są nieprawidłowe albo konto nie może logować się interaktywnie.",
+    "identityUnavailable": "Nie można uzyskać tokenu wybranej tożsamości systemowej. Upewnij się, że jej usługa Windows nie jest wyłączona.",
+    "standardUnavailable": "Nie można przygotować środowiska uruchamiania ze standardowymi uprawnieniami.",
+    "elevationRequired": "Ta aplikacja wymaga uprawnień administratora. Zaznacz Uruchom jako administrator i spróbuj ponownie.",
+    "noAssociation": "Z tym elementem nie jest skojarzona żadna aplikacja.",
+    "busy": "Inne żądanie uruchomienia jest jeszcze w toku. Spróbuj za chwilę.",
+    "os": "System Windows nie mógł uruchomić tego zadania."
+  },
+  "identity": {
+    "label": "Uruchom jako",
+    "standard": "Bieżący użytkownik (standardowy)",
+    "administrator": "Bieżący użytkownik (administrator)",
+    "otherUser": "Inny użytkownik…",
+    "system": "SYSTEM",
+    "trustedInstaller": "TrustedInstaller"
+  },
+  "allPrivileges": "Włącz wszystkie przywileje",
+  "allPrivilegesHint": "Włącza wszystkie przywileje obecne w docelowym tokenie (debugowanie, kopia zapasowa, przywracanie, przejmowanie na własność i inne).",
+  "otherUser": {
+    "user": "Nazwa użytkownika",
+    "userPlaceholder": "DOMAIN\\User lub konto lokalne",
+    "pickSession": "Wybierz zalogowane konto",
+    "password": "Hasło",
+    "passwordPlaceholder": "Hasło konta (pozostaw puste, jeśli go nie ma)",
+    "showPassword": "Pokaż hasło",
+    "hidePassword": "Ukryj hasło",
+    "elevatedHint": "Uruchamia z tokenem administratora konta docelowego; przy standardowych uprawnieniach najpierw prosi system Windows o zgodę."
+  },
+  "danger": {
+    "hint": "Ta tożsamość może modyfikować chronione pliki systemowe i rejestr.",
+    "title": "Ostrzeżenie o wysokich uprawnieniach",
+    "intro": "To zadanie zostanie uruchomione z wybraną tożsamością i przywilejami i może modyfikować chronione pliki systemowe oraz rejestr. Błędy mogą uszkodzić system Windows lub spowodować utratę danych; przed kontynuowaniem sprawdź poniższe polecenie i argumenty.",
+    "identityWithPrivileges": "{identity} · Wszystkie przywileje",
+    "confirm": "Uruchom mimo to"
+  }
+}

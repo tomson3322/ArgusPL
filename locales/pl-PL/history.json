@@ -1,0 +1,427 @@
+{
+  "metric": {
+    "peak": "Szczyt {value}"
+  },
+  "copied": {
+    "name": "nazwa",
+    "namePid": "nazwa i PID"
+  },
+  "noRecordAt": "Brak zapisów w tej chwili",
+  "earliest": "Najwcześniejszy zapis",
+  "note": "Zwykle zapis następuje co 5 sekund lub rzadziej, jeśli próbkowanie w tle jest wolniejsze. Z ostatnich 10 minut dostępna jest każda próbka.",
+  "off": "Zapisywanie historii jest wyłączone. <link>Otwórz ustawienia</link>",
+  "watch": {
+    "title": "Obserwacja procesu",
+    "empty": "Wybierz „Obserwuj proces” w menu kontekstowym lub szczegółach procesu, aby na bieżąco zapisywać odczyty pamięci, CPU, GPU, dysku i sieci programu, nawet gdy nie jest na czele listy.",
+    "openProcesses": "Przejdź do strony Procesy",
+    "start": "Obserwuj proces",
+    "stop": "Zatrzymaj zapis",
+    "delete": "Usuń zapis",
+    "note": "Zapisy są przechowywane do 7 dni; po ponownym uruchomieniu programu Argus obserwację trzeba włączyć ponownie.",
+    "metric": {
+      "memory": "Prywatny zestaw roboczy",
+      "commit": "Prywatna pamięć zadeklarowana"
+    },
+    "state": {
+      "recording": "Zapisywanie",
+      "gap": "Brak prawidłowej próbki",
+      "exited": "To wystąpienie zakończyło działanie",
+      "stopped": "Zapis zatrzymany",
+      "interrupted": "Zapis przerwany; niewznowiony",
+      "limit": "Osiągnięto limit zapisu"
+    },
+    "error": {
+      "unavailable": "Moduł próbkujący nie odpowiedział na czas. Wynik jest nieznany; sprawdź stan zapisu przed ponowną próbą.",
+      "identity": "Nie można potwierdzić wybranego wystąpienia. Odśwież i spróbuj ponownie.",
+      "access": "Tego wystąpienia nie można odczytać przy bieżących uprawnieniach.",
+      "existing": "Obserwacja już istnieje. Zatrzymaj ją i usuń przed rozpoczęciem kolejnej.",
+      "missing": "Brak obserwacji.",
+      "storage": "Nie można odczytać lub zapisać danych obserwacji. Zapis zatrzymano.",
+      "invalid": "Zapis jest uszkodzony lub ma nieobsługiwany format. Można go usunąć."
+    },
+    "runSummary": "Pokazane uruchomienia: {shown}/{total}; zapisane punkty w tym uruchomieniu: {points}",
+    "damaged": "Część zapisów jest uszkodzona. Odpowiednie odcinki są puste.",
+    "earlierRuns": "Wcześniejsze uruchomienia",
+    "latestRuns": "Najnowsze uruchomienia",
+    "waiting": "Oczekiwanie na kolejne uruchomienie",
+    "liveCount": "Uruchomione: {count}",
+    "unconfirmed": "Niepotwierdzone wystąpienia o tej samej nazwie: {count}; ponowna próba co minutę.",
+    "column": {
+      "pid": "PID",
+      "started": "Uruchomiono",
+      "last": "Ostatni zapis",
+      "duration": "Czas trwania",
+      "points": "Zapisy",
+      "state": "Stan"
+    }
+  },
+  "instanceUnavailable": "Zapisane wystąpienie {name} (PID {pid}) zakończyło działanie lub nie można potwierdzić jego tożsamości.",
+  "range": {
+    "5m": "5 minut",
+    "1h": "1 godzina",
+    "3h": "3 godziny",
+    "6h": "6 godzin",
+    "1d": "1 dzień",
+    "3d": "3 dni",
+    "7d": "7 dni",
+    "30d": "30 dni",
+    "all": "Wszystko",
+    "custom": "Niestandardowy",
+    "customMenu": "Niestandardowy…"
+  },
+  "now": "Teraz",
+  "withOffset": "{time} ({offset})",
+  "live": {
+    "on": "Na żywo",
+    "onTitle": "Wstrzymaj śledzenie najnowszych odczytów",
+    "off": "Wróć do najnowszych",
+    "offTitle": "Wznów śledzenie najnowszych odczytów (kliknij wykres prawym przyciskiem lub naciśnij End)"
+  },
+  "toast": {
+    "latest": "Powrót do najnowszych",
+    "paused": "Odświeżanie wstrzymane"
+  },
+  "menu": {
+    "band": "Pokaż zakres od najniższej do najwyższej wartości",
+    "settings": "Ustawienia historii…",
+    "needsService": "Wymaga usługi uprzywilejowanej",
+    "notRecorded": "Niezapisywane",
+    "curve": "Pokaż krzywą na wykresie",
+    "curveOff": "Usuń krzywą z wykresu",
+    "copy": "Kopiuj nazwę i PID",
+    "none": "Brak",
+    "showTitle": "Pokaż na bieżącym torze",
+    "addTitle": "Dodaj tor",
+    "overlayTitle": "Nałóż drugi odczyt (prawa oś)",
+    "byService": "Dostarczane przez usługę uprzywilejowaną"
+  },
+  "group": {
+    "cpu": "Procesor",
+    "memory": "Pamięć",
+    "disk": "Magazyn",
+    "network": "Sieć",
+    "gpu": "Grafika",
+    "battery": "Bateria",
+    "system": "System"
+  },
+  "reading": {
+    "long": {
+      "cpu": "Użycie CPU",
+      "memUsed": "Pamięć w użyciu",
+      "disk": "Odczyt i zapis dysku",
+      "network": "Wysyłanie i odbieranie w sieci",
+      "gpu": "Użycie GPU",
+      "battery": "Naładowanie baterii",
+      "cpuKernel": "Czas jądra CPU",
+      "cpuClock": "Szybkość CPU",
+      "cpuPower": "Moc pakietu CPU",
+      "cpuTemp": "Temperatura CPU",
+      "cpuVoltage": "Napięcie rdzenia CPU",
+      "commitUsed": "Pamięć zadeklarowana",
+      "memCached": "Pamięć podręczna",
+      "memCompressed": "Pamięć skompresowana",
+      "pagedPool": "Pula stronicowana",
+      "nonpagedPool": "Pula niestronicowana",
+      "memoryTemp": "Temperatura pamięci",
+      "batteryRate": "Moc ładowania i rozładowania baterii",
+      "batteryVoltage": "Napięcie baterii",
+      "batteryTemp": "Temperatura baterii",
+      "processes": "Procesy",
+      "threads": "Wątki",
+      "handles": "Dojścia"
+    },
+    "short": {
+      "cpuKernel": "Czas jądra",
+      "cpuClock": "Szybkość CPU",
+      "cpuPower": "Moc CPU",
+      "cpuTemp": "Temp. CPU",
+      "cpuVoltage": "Napięcie CPU",
+      "commitUsed": "Zadeklarowana",
+      "memCached": "Podręczna",
+      "memCompressed": "Skompresowana",
+      "pagedPool": "Pula stronicowana",
+      "nonpagedPool": "Pula niestronicowana",
+      "memoryTemp": "Temp. pamięci",
+      "batteryRate": "Moc baterii",
+      "batteryVoltage": "Napięcie baterii",
+      "batteryTemp": "Temp. baterii"
+    }
+  },
+  "device": {
+    "fan": "Wentylator {name}",
+    "diskOf": "{name}: odczyt i zapis",
+    "nicOf": "{name}: wysyłanie i odbieranie",
+    "diskActive": "{name}: czas aktywności",
+    "diskResponse": "{name}: średni czas odpowiedzi",
+    "deviceTemp": "{name}: temperatura",
+    "gpuUtil": "{name}: użycie",
+    "gpuDedicated": "{name}: dedykowana pamięć GPU",
+    "gpuShared": "{name}: współdzielona pamięć GPU",
+    "gpuPower": "{name}: moc",
+    "gpuClock": "{name}: szybkość",
+    "gpuHotspot": "{name}: temperatura hotspotu",
+    "gpuMemoryTemp": "{name}: temperatura VRAM",
+    "gpuFan": "{name}: wentylator"
+  },
+  "part": {
+    "read": "Odczyt",
+    "write": "Zapis",
+    "receive": "Odbieranie",
+    "send": "Wysyłanie"
+  },
+  "gap": {
+    "sleep": "Uśpienie",
+    "shutdown": "Wyłączenie lub ponowne uruchomienie",
+    "notRunning": "Argus nie działał",
+    "off": "Zapis wyłączony",
+    "unknown": "Brak zapisów",
+    "tip": "Brak zapisów: {reason}",
+    "missing": "Brak prawidłowej próbki"
+  },
+  "duration": {
+    "seconds": {
+      "one": "{count} sekunda",
+      "few": "{count} sekundy",
+      "many": "{count} sekund",
+      "other": "{count} sekundy"
+    },
+    "minutes": {
+      "one": "{count} minuta",
+      "few": "{count} minuty",
+      "many": "{count} minut",
+      "other": "{count} minuty"
+    },
+    "hoursMinutes": "{hours} h {minutes} min",
+    "daysHours": "{days} d {hours} h"
+  },
+  "drop": {
+    "overlay": "Nałóż na ten tor (prawa oś)",
+    "lane": "Nowy tor",
+    "move": "Przenieś tutaj"
+  },
+  "lane": {
+    "add": "Tor",
+    "addTitle": "Dodaj tor",
+    "grip": "Przeciągnij, aby zmienić kolejność",
+    "remove": "Usuń ten tor"
+  },
+  "overlay": {
+    "add": "Nałóż",
+    "addTitle": "Nałóż drugi odczyt na prawej osi",
+    "shared": "Wspólna lewa oś",
+    "right": "Prawa oś",
+    "remove": "Usuń nałożony odczyt",
+    "change": "Zmień nałożony odczyt"
+  },
+  "unrecorded": {
+    "title": "Brak zapisów: {name}",
+    "hint": "Wymagane urządzenie lub licznik może być niedostępny.",
+    "serviceTitle": "{name} wymaga usługi uprzywilejowanej",
+    "serviceHint": "Zapis rozpocznie się od następnej próbki po włączeniu usługi. Wcześniejsze odcinki pozostaną puste.",
+    "install": "Zainstaluj usługę uprzywilejowaną…",
+    "sensorsState": "Czujniki jądra: {state}",
+    "sensorsOff": "Czujniki jądra są wyłączone"
+  },
+  "tip": {
+    "second": "Odczyt co sekundę",
+    "every": "Odczyt co {seconds} s",
+    "frame": "Zapis z 5 sekund",
+    "average": "Średnia",
+    "allGpus": "Użycie wszystkich GPU (nie zapisano osobno dla każdego GPU)",
+    "gpuMemoryPeaks": "Wszystkie karty GPU · Suma szczytów VRAM procesów",
+    "hint": "Kliknij, aby przypiąć · Prawy przycisk: najnowsze · Esc: wyczyść",
+    "otherPrograms": {
+      "one": "{count} inny program",
+      "few": "{count} inne programy",
+      "many": "{count} innych programów",
+      "other": "{count} innych programów"
+    }
+  },
+  "tab": {
+    "add": "Pokaż na nowym torze",
+    "title": "Kliknij, aby pokazać na bieżącym torze; przeciągnij na wykres, aby nałożyć lub dodać tor",
+    "more": "Więcej odczytów"
+  },
+  "table": {
+    "latest": "Procesy o {time} (najnowsze)",
+    "moment": "Procesy o {time}",
+    "range": "Procesy z okresu {range}",
+    "pid": "PID {pid}",
+    "lastSeen": "Kiedy Argus ostatnio widział ten proces: {mark}",
+    "loading": "Odczytywanie…",
+    "modeMoment": "Moment",
+    "modeRange": "Zakres",
+    "columns": "Kolumny",
+    "chooser": {
+      "moment": "Kolumny widoku „Moment”",
+      "range": "Kolumny widoku „Zakres”"
+    },
+    "trend": "Miniwykresy trendu",
+    "resetColumns": "Przywróć domyślne kolumny",
+    "rest": {
+      "one": "Jeszcze {count} proces",
+      "few": "Jeszcze {count} procesy",
+      "many": "Jeszcze {count} procesów",
+      "other": "Jeszcze {count} procesów"
+    },
+    "search": "Szukaj procesów",
+    "emptyRange": "W tym zakresie nie zapisano żadnych procesów",
+    "netService": "Zapisywanie użycia sieci przez poszczególne procesy przy standardowych uprawnieniach wymaga usługi uprzywilejowanej.",
+    "live": "Najnowsze procesy"
+  },
+  "column": {
+    "moment": {
+      "cpu": "CPU",
+      "mem": "Pamięć",
+      "disk": "Dysk",
+      "diskRead": "Odczyt z dysku",
+      "diskWrite": "Zapis na dysku",
+      "io": "I/O",
+      "net": "Sieć",
+      "gpu": "GPU",
+      "gpuMem": "Dedykowana pamięć GPU",
+      "power": "Zużycie energii",
+      "threads": "Wątki",
+      "handles": "Dojścia"
+    },
+    "range": {
+      "cpu": "Średnie CPU",
+      "cpuMax": "Szczyt CPU",
+      "mem": "Szczyt pamięci",
+      "disk": "Odczytano i zapisano na dysku",
+      "diskRead": "Odczytano z dysku",
+      "diskWrite": "Zapisano na dysku",
+      "io": "Przesłano przez I/O",
+      "net": "Przesłano przez sieć",
+      "gpu": "Średnie GPU",
+      "gpuMem": "Szczyt dedykowanej pamięci GPU",
+      "power": "Zużycie energii",
+      "seen": "Czas zapisu",
+      "threads": "Wątki",
+      "handles": "Dojścia"
+    },
+    "trend": "Trend · {name}",
+    "trendTitle": "Zmiana w wybranym zakresie, w odczycie z górnego toru"
+  },
+  "trend": {
+    "cpu": "CPU",
+    "mem": "Pamięć",
+    "disk": "Dysk",
+    "net": "Sieć",
+    "gpu": "GPU"
+  },
+  "clearCursor": "Wyczyść kursor (Esc)",
+  "selection": {
+    "zoom": "Powiększ do zaznaczenia"
+  },
+  "copy": {
+    "text": "{name} (PID {pids})"
+  },
+  "error": {
+    "directory": "Wybierz folder z możliwością zapisu, podany pełną ścieżką; nowa i bieżąca lokalizacja nie mogą się w sobie zawierać.",
+    "standardRights": "Argus ze standardowymi uprawnieniami nie może zapisywać w tym folderze, więc po uruchomieniu ze standardowymi uprawnieniami historia nie byłaby zapisywana. Wybierz inny folder.",
+    "move": "Nie można przenieść historii. Sprawdź, czy w miejscu docelowym nie ma plików o tych samych nazwach, oraz prawa dostępu do obu folderów.",
+    "save": "Nie można zapisać ustawień historii.",
+    "open": "Nie można otworzyć folderu historii w Eksploratorze plików.",
+    "clear": "Nie można wyczyścić historii. Sprawdź uprawnienia folderu i czy jego pliki nie są używane."
+  },
+  "picker": {
+    "title": "Niestandardowy zakres czasu",
+    "last5m": "Ostatnie 5 minut",
+    "last15m": "Ostatnie 15 minut",
+    "last1h": "Ostatnia godzina",
+    "last6h": "Ostatnie 6 godzin",
+    "last24h": "Ostatnie 24 godziny",
+    "today": "Dzisiaj",
+    "yesterday": "Wczoraj",
+    "last7d": "Ostatnie 7 dni",
+    "last30d": "Ostatnie 30 dni",
+    "all": "Wszystkie zapisy",
+    "month": "{month} {year}",
+    "weekdays": "Pn Wt Śr Cz Pt So Nd",
+    "start": "Początek",
+    "end": "Koniec",
+    "apply": "Zastosuj",
+    "follow": "Śledź najnowsze zapisy, gdy koniec to teraz",
+    "overview": "Pokaż przegląd 30 dni i zdarzenia",
+    "dayTip": {
+      "one": "{date} · zapisano {count} godzinę · średnie CPU {cpu}",
+      "few": "{date} · zapisano {count} godziny · średnie CPU {cpu}",
+      "many": "{date} · zapisano {count} godzin · średnie CPU {cpu}",
+      "other": "{date} · zapisano {count} godziny · średnie CPU {cpu}"
+    },
+    "error": {
+      "format": "Wprowadź czas w formacie {example}",
+      "order": "Koniec musi być późniejszy niż początek",
+      "none": "Nic wtedy nie zapisano (pierwszy zapis: {first})",
+      "empty": "Brak zapisów"
+    },
+    "heatTitle": "Przegląd 30 dni",
+    "heatHint": "Jedna komórka na godzinę",
+    "noRecord": "Brak zapisów",
+    "heat": {
+      "cpu": "Użycie CPU",
+      "gpu": "Użycie GPU",
+      "mem": "Użycie pamięci",
+      "temp": "Temperatura CPU",
+      "net": "Odbieranie z sieci"
+    },
+    "eventsTitle": "Zdarzenia",
+    "eventsCount": {
+      "one": "{range} · {count} zdarzenie",
+      "few": "{range} · {count} zdarzenia",
+      "many": "{range} · {count} zdarzeń",
+      "other": "{range} · {count} zdarzeń"
+    },
+    "noEvents": "Brak zdarzeń w wybranych dniach",
+    "eventsLoading": "Wyszukiwanie zdarzeń…",
+    "filter": {
+      "all": "Wszystkie",
+      "cpu": "CPU",
+      "temp": "Temperatura",
+      "mem": "Pamięć",
+      "gpu": "GPU",
+      "net": "Sieć",
+      "disk": "Dysk",
+      "gap": "Brak zapisów"
+    },
+    "event": {
+      "cpu": "Wysokie obciążenie CPU",
+      "temp": "Zbyt gorący CPU",
+      "mem": "Brak wolnej pamięci",
+      "gpu": "Długie wysokie obciążenie GPU",
+      "net": "Duże pobieranie",
+      "disk": "Obciążony dysk"
+    },
+    "eventPeak": "{time} · szczyt {peak}"
+  },
+  "chooser": {
+    "search": "Szukaj odczytów",
+    "all": "Wszystkie",
+    "empty": "Brak pasujących odczytów"
+  },
+  "devicePart": {
+    "diskOf": "Odczyt i zapis",
+    "diskActive": "Czas aktywności",
+    "diskResponse": "Średni czas odpowiedzi",
+    "deviceTemp": "Temperatura",
+    "nicOf": "Wysyłanie i odbieranie",
+    "gpuUtil": "Użycie",
+    "gpuDedicated": "Dedykowana pamięć GPU",
+    "gpuShared": "Współdzielona pamięć GPU",
+    "gpuPower": "Moc",
+    "gpuClock": "Szybkość",
+    "gpuHotspot": "Temperatura hotspotu",
+    "gpuMemoryTemp": "Temperatura VRAM",
+    "gpuFan": "Wentylator"
+  },
+  "page": {
+    "system": "Historia systemu"
+  },
+  "notSaved": {
+    "denied": "Historia nie jest zapisywana: Argus nie może zapisywać w folderze historii.",
+    "full": "Historia nie jest zapisywana: dysk z folderem historii jest pełny.",
+    "other": "Historia nie jest zapisywana: zapis w folderze historii nie powiódł się. Szczegóły są w dzienniku diagnostycznym.",
+    "locate": "Zmień lokalizację"
+  }
+}

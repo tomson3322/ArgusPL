@@ -1,0 +1,684 @@
+{
+  "treemap": {
+    "unattributed": "Nieprzypisane (jądro / pamięć podręczna / współdzielone)",
+    "idle": "Bezczynność",
+    "mode": {
+      "cpu": "CPU",
+      "memory": "Pamięć",
+      "sideBySide": "Obok siebie",
+      "stacked": "Jeden nad drugim"
+    },
+    "other": "Inne",
+    "filtered": "Niepasujące"
+  },
+  "visibility": {
+    "toggle": "Ukryj procesy systemowe",
+    "show": "Pokaż procesy systemowe",
+    "processHint": "Ukrywa składniki systemu Windows i procesy z dodatkowej listy ukrywania, zachowując listę zawsze pokazywanych. Zmienia tylko wyświetlaną listę.",
+    "networkHint": "Ukrywa połączenia procesów systemowych i wpisy bez procesu właściciela (PID 0). Zmienia tylko wyświetlaną listę.",
+    "edit": "Edytuj reguły ukrywania",
+    "description": "Strony Procesy i Połączenia mają wspólne reguły. Każda strona ma własny przełącznik widoczności.",
+    "keep": "Zawsze pokazuj",
+    "keepHint": "Ma pierwszeństwo przed filtrowaniem procesów systemowych i dodatkową listą ukrywania.",
+    "hide": "Ukryj też",
+    "hideHint": "Działa tylko przy włączonej opcji Ukryj procesy systemowe.",
+    "namesHint": "Wprowadź nazwy plików wykonywalnych oddzielone przecinkami lub średnikami, maksymalnie 128 na listę. Wielkość liter nie ma znaczenia.",
+    "invalid": "Wprowadź prawidłowe nazwy plików wykonywalnych bez ścieżek i symboli wieloznacznych, maksymalnie 128 na listę.",
+    "reset": "Przywróć reguły domyślne",
+    "empty": "Brak elementów pasujących do bieżących filtrów.",
+    "clear": "Pokaż wszystko i wyczyść filtry"
+  },
+  "identityPending": "Potwierdzanie tożsamości procesu. Spróbuj za chwilę.",
+  "countersPending": "Zbieranie liczników zasobów tego procesu.",
+  "refreshPending": "Aktualizowanie danych procesu. Pokazano ostatni poprawnie zebrany odczyt.",
+  "diskUnavailable": {
+    "pending": "Odczyty dysku dla nowego procesu zwykle pojawiają się po następnym odświeżeniu.",
+    "enable": "Włącz usługę uprzywilejowaną w ustawieniach, aby zobaczyć odczyty dysku poszczególnych procesów.",
+    "update": "Usługa uprzywilejowana jest niezgodna. Zaktualizuj ją w ustawieniach, aby zobaczyć odczyty dysku.",
+    "start": "Usługa uprzywilejowana jest zatrzymana. Uruchom ją w ustawieniach, aby zobaczyć odczyty dysku.",
+    "service": "Nie można odczytać danych dysku. Sprawdź usługę uprzywilejowaną w ustawieniach.",
+    "unavailable": "Odczyty dysku są niedostępne dla tego procesu.",
+    "requests": "Usługa uprzywilejowana jest zbyt stara, aby podawać operacje odczytu i zapisu na dysku. Zaktualizuj ją w ustawieniach."
+  },
+  "serviceHost": "Host usługi: {names}",
+  "webView": {
+    "host": "WebView2: {name}",
+    "role": {
+      "browser": "Proces przeglądarki",
+      "renderer": "Proces renderowania",
+      "gpu": "Proces GPU",
+      "network": "Usługa sieciowa",
+      "storage": "Usługa magazynu",
+      "audio": "Usługa audio",
+      "utility": "Proces narzędziowy",
+      "crashpad": "Obsługa awarii"
+    }
+  },
+  "total": {
+    "one": "{count} proces",
+    "few": "{count} procesy",
+    "many": "{count} procesów",
+    "other": "{count} procesów"
+  },
+  "totalHidden": "{total} (ukryte: {count})",
+  "filtered": "Lista jest filtrowana przez wyszukiwanie",
+  "orderHeld": "Sortowanie jest wstrzymane. Odczyty nadal się odświeżają. Odsuń wskaźnik lub zamknij menu albo okno, aby wznowić sortowanie.",
+  "groupIn": "{user} · {group}",
+  "groupPlace": "{index} / {total}",
+  "column": {
+    "name": {
+      "label": "Nazwa",
+      "title": "Nazwa aplikacji lub opis pliku; tekst dodatkowy pokazuje nazwę pliku wykonywalnego."
+    },
+    "pid": {
+      "label": "PID",
+      "title": "Identyfikator procesu"
+    },
+    "cpu": {
+      "label": "CPU",
+      "title": "Udział w łącznej wydajności procesora"
+    },
+    "mem": {
+      "label": "Pamięć",
+      "title": "Prywatny zestaw roboczy: pamięć fizyczna używana wyłącznie przez ten proces"
+    },
+    "diskRead": {
+      "label": "Odczyt z dysku",
+      "title": "Bajty odczytywane z dysku na sekundę; bez sieci i I/O innych urządzeń"
+    },
+    "diskWrite": {
+      "label": "Zapis na dysku",
+      "title": "Bajty zapisywane na dysku na sekundę; bez sieci i I/O innych urządzeń"
+    },
+    "io": {
+      "label": "I/O",
+      "title": "Wszystkie operacje odczytu, zapisu i inne I/O, w tym pliki, sieć i urządzenia"
+    },
+    "gpu": {
+      "label": "GPU",
+      "title": "Udział czasu, w którym proces używa najbardziej obciążonego aparatu GPU"
+    },
+    "net": {
+      "label": "Sieć",
+      "title": "Bajty wysyłane i odbierane na sekundę"
+    },
+    "threads": {
+      "label": "Wątki",
+      "title": "Liczba wątków"
+    },
+    "handles": {
+      "label": "Dojścia",
+      "title": "Liczba dojść"
+    },
+    "imageName": {
+      "label": "Nazwa obrazu",
+      "title": "Nazwa pliku wykonywalnego."
+    },
+    "ppid": {
+      "label": "Nadrzędny PID",
+      "title": "Identyfikator procesu nadrzędnego zapisany przy utworzeniu."
+    },
+    "path": {
+      "label": "Ścieżka obrazu",
+      "title": "Pełna ścieżka pliku wykonywalnego procesu."
+    },
+    "description": {
+      "label": "Opis",
+      "title": "Opis pliku wykonywalnego lub nazwa aplikacji z pakietu."
+    },
+    "company": {
+      "label": "Firma",
+      "title": "Nazwa firmy z informacji o wersji pliku wykonywalnego."
+    },
+    "version": {
+      "label": "Wersja pliku",
+      "title": "Wersja pliku z informacji o wersji pliku wykonywalnego."
+    },
+    "architecture": {
+      "label": "Architektura",
+      "title": "Architektura procesora, w której działa proces."
+    },
+    "elevated": {
+      "label": "Podwyższone uprawnienia",
+      "title": "Czy proces działa z uprawnieniami administratora."
+    },
+    "commandLine": {
+      "label": "Wiersz polecenia",
+      "title": "Pełny wiersz polecenia, którym uruchomiono proces, wraz z argumentami."
+    },
+    "sessionId": {
+      "label": "Identyfikator sesji",
+      "title": "Sesja systemu Windows, w której działa proces."
+    },
+    "createTime": {
+      "label": "Czas uruchomienia",
+      "title": "Czas utworzenia procesu w lokalnej strefie czasowej."
+    },
+    "suspended": {
+      "label": "Wstrzymany",
+      "title": "Wszystkie wątki procesu są wstrzymane."
+    },
+    "efficiency": {
+      "label": "Tryb wydajności",
+      "title": "Stan oszczędzania energii EcoQoS procesu."
+    },
+    "power": {
+      "label": "Zużycie energii",
+      "title": "Bieżące zużycie energii oszacowane na podstawie aktywności CPU, GPU i dysku."
+    },
+    "powerTrend": {
+      "label": "Trend zużycia energii",
+      "title": "Szacowane średnie zużycie energii z około dwóch ostatnich minut."
+    },
+    "cpuTime": {
+      "label": "Czas CPU",
+      "title": "Łączny czas CPU w trybie użytkownika i jądra."
+    },
+    "cpuUserTime": {
+      "label": "Czas CPU użytkownika",
+      "title": "Łączny czas CPU w trybie użytkownika."
+    },
+    "cpuKernelTime": {
+      "label": "Czas CPU jądra",
+      "title": "Łączny czas CPU w trybie jądra."
+    },
+    "basePriority": {
+      "label": "Priorytet podstawowy",
+      "title": "Zwykle pokazywany jako klasa priorytetu. Priorytety podstawowe pomiędzy klasami są pokazywane jako liczby."
+    },
+    "workingSet": {
+      "label": "Zestaw roboczy",
+      "title": "Pamięć fizyczna zajmowana przez proces, w tym strony współdzielone."
+    },
+    "peakWorkingSet": {
+      "label": "Szczytowy zestaw roboczy",
+      "title": "Szczytowy zestaw roboczy procesu od uruchomienia."
+    },
+    "commit": {
+      "label": "Rozmiar zadeklarowany",
+      "title": "Prywatna pamięć zadeklarowana procesu."
+    },
+    "virtualSize": {
+      "label": "Wirtualna przestrzeń adresowa",
+      "title": "Zarezerwowane i zadeklarowane zakresy adresów jednego procesu. Rozmiar zadeklarowany pokazuje zadeklarowaną pamięć prywatną."
+    },
+    "pageFaults": {
+      "label": "Błędy stron",
+      "title": "Łączna liczba błędów stron, miękkich i twardych."
+    },
+    "memoryPriority": {
+      "label": "Priorytet pamięci",
+      "title": "Jak szybko system Windows odzyskuje strony pamięci procesu, gdy brakuje pamięci; najpierw odzyskuje te o niższym priorytecie."
+    },
+    "ioRead": {
+      "label": "Odczyt I/O",
+      "title": "Bajty odczytywane przez I/O na sekundę, w tym pliki, sieć i urządzenia."
+    },
+    "ioWrite": {
+      "label": "Zapis I/O",
+      "title": "Bajty zapisywane przez I/O na sekundę, w tym pliki, sieć i urządzenia."
+    },
+    "ioOther": {
+      "label": "Inne I/O",
+      "title": "Bajty przesyłane na sekundę przez inne operacje I/O."
+    },
+    "ioReadTotal": {
+      "label": "Łączny odczyt I/O",
+      "title": "Łączna liczba bajtów odczytanych przez I/O w czasie działania procesu."
+    },
+    "ioWriteTotal": {
+      "label": "Łączny zapis I/O",
+      "title": "Łączna liczba bajtów zapisanych przez I/O w czasie działania procesu."
+    },
+    "ioOtherTotal": {
+      "label": "Łączne inne I/O",
+      "title": "Łączna liczba bajtów przesłanych przez inne I/O w czasie działania procesu."
+    },
+    "ioPriority": {
+      "label": "Priorytet I/O",
+      "title": "Wskazówka priorytetu dla żądań dyskowych i innych I/O procesu."
+    },
+    "netReceived": {
+      "label": "Odbieranie z sieci",
+      "title": "Ruch sieciowy odbierany przez proces na sekundę."
+    },
+    "netSent": {
+      "label": "Wysyłanie do sieci",
+      "title": "Ruch sieciowy wysyłany przez proces na sekundę."
+    },
+    "gpuEngine": {
+      "label": "Aparat GPU",
+      "title": "Najbardziej obciążony aparat GPU procesu."
+    },
+    "gpuDedicated": {
+      "label": "Dedykowana pamięć GPU",
+      "title": "Bieżąca dedykowana pamięć GPU zajmowana przez proces."
+    },
+    "gpuShared": {
+      "label": "Współdzielona pamięć GPU",
+      "title": "Bieżąca współdzielona pamięć GPU zajmowana przez proces."
+    },
+    "peakThreads": {
+      "label": "Szczytowa liczba wątków",
+      "title": "Najwięcej jednoczesnych wątków procesu od uruchomienia."
+    },
+    "children": {
+      "label": "Procesy podrzędne",
+      "title": "Działające procesy uruchomione przez ten proces."
+    },
+    "runtime": {
+      "label": "Czas działania",
+      "title": "Czas, który upłynął od uruchomienia procesu."
+    },
+    "cpuKernel": {
+      "label": "CPU jądra",
+      "title": "Część użycia CPU w trybie jądra."
+    },
+    "cpuUser": {
+      "label": "CPU użytkownika",
+      "title": "Część użycia CPU w trybie użytkownika."
+    },
+    "contextSwitchRate": {
+      "label": "Przełączenia kontekstu/s",
+      "title": "Przełączenia kontekstu wątków procesu na sekundę."
+    },
+    "contextSwitches": {
+      "label": "Przełączenia kontekstu",
+      "title": "Łączna liczba przełączeń kontekstu bieżących wątków procesu."
+    },
+    "sharedWs": {
+      "label": "Współdzielony zestaw roboczy",
+      "title": "Część zestawu roboczego, którą można współdzielić z innymi procesami."
+    },
+    "peakCommit": {
+      "label": "Szczytowy rozmiar zadeklarowany",
+      "title": "Szczytowa prywatna pamięć zadeklarowana procesu od uruchomienia."
+    },
+    "peakVirtualSize": {
+      "label": "Szczytowa wirtualna przestrzeń adresowa",
+      "title": "Szczytowa zarezerwowana i zadeklarowana przestrzeń adresowa od uruchomienia."
+    },
+    "pagedPool": {
+      "label": "Pula stronicowana",
+      "title": "Pamięć puli stronicowanej jądra przypisana do procesu."
+    },
+    "nonPagedPool": {
+      "label": "Pula niestronicowana",
+      "title": "Pamięć puli niestronicowanej jądra przypisana do procesu (zawsze w pamięci fizycznej)."
+    },
+    "pageFaultRate": {
+      "label": "Błędy stron/s",
+      "title": "Błędy stron na sekundę (miękkie i twarde)."
+    },
+    "hardFaults": {
+      "label": "Twarde błędy",
+      "title": "Łączna liczba twardych błędów stron rozwiązanych z dysku."
+    },
+    "hardFaultRate": {
+      "label": "Twarde błędy/s",
+      "title": "Twarde błędy stron na sekundę; stale wysokie wartości zwykle oznaczają brak pamięci fizycznej."
+    },
+    "diskReadOps": {
+      "label": "Operacje odczytu dysku/s",
+      "title": "Żądania odczytu z dysku na sekundę; bez sieci i I/O innych urządzeń."
+    },
+    "diskWriteOps": {
+      "label": "Operacje zapisu dysku/s",
+      "title": "Żądania zapisu na dysku na sekundę; bez sieci i I/O innych urządzeń."
+    },
+    "diskReadTotal": {
+      "label": "Łączny odczyt z dysku",
+      "title": "Łączna liczba bajtów odczytanych z dysku w czasie działania procesu."
+    },
+    "diskWriteTotal": {
+      "label": "Łączny zapis na dysku",
+      "title": "Łączna liczba bajtów zapisanych na dysku w czasie działania procesu."
+    },
+    "diskReadOpsTotal": {
+      "label": "Łączne operacje odczytu dysku",
+      "title": "Łączna liczba żądań odczytu z dysku w czasie działania procesu."
+    },
+    "diskWriteOpsTotal": {
+      "label": "Łączne operacje zapisu dysku",
+      "title": "Łączna liczba żądań zapisu na dysku w czasie działania procesu."
+    },
+    "ioReadOps": {
+      "label": "Operacje odczytu I/O/s",
+      "title": "Operacje odczytu I/O na sekundę, w tym pliki, sieć i urządzenia."
+    },
+    "ioWriteOps": {
+      "label": "Operacje zapisu I/O/s",
+      "title": "Operacje zapisu I/O na sekundę, w tym pliki, sieć i urządzenia."
+    },
+    "ioOtherOps": {
+      "label": "Inne operacje I/O/s",
+      "title": "Operacje I/O na sekundę inne niż odczyt i zapis, np. żądania sterowania urządzeniami."
+    },
+    "ioReadOpsTotal": {
+      "label": "Łączne operacje odczytu I/O",
+      "title": "Łączna liczba operacji odczytu I/O w czasie działania procesu."
+    },
+    "ioWriteOpsTotal": {
+      "label": "Łączne operacje zapisu I/O",
+      "title": "Łączna liczba operacji zapisu I/O w czasie działania procesu."
+    },
+    "ioOtherOpsTotal": {
+      "label": "Łączne inne operacje I/O",
+      "title": "Łączna liczba innych operacji I/O w czasie działania procesu."
+    },
+    "type": {
+      "label": "Typ",
+      "title": "Klasyfikacja Menedżera zadań: aplikacja, proces w tle lub proces systemu Windows."
+    },
+    "signature": {
+      "label": "Podpis cyfrowy",
+      "title": "Kto podpisał plik programu albo informacja, że nie jest podpisany lub podpis nie przeszedł weryfikacji."
+    }
+  },
+  "noMatch": "Brak procesów pasujących do „{query}”",
+  "efficiencyCount": {
+    "one": "{count} proces w trybie wydajności",
+    "few": "{count} procesy w trybie wydajności",
+    "many": "{count} procesów w trybie wydajności",
+    "other": "{count} procesów w trybie wydajności"
+  },
+  "suspended": "Wstrzymany",
+  "netRates": "Wysyłanie {sent}, odbieranie {received}",
+  "section": {
+    "apps": "Aplikacje",
+    "background": "Procesy w tle",
+    "windows": "Procesy systemu Windows"
+  },
+  "user": {
+    "system": "System",
+    "disconnected": "Rozłączony",
+    "manage": "Zarządzaj kontami użytkowników",
+    "manageFailed": "Nie można otworzyć sekcji Konta użytkowników w Panelu sterowania.",
+    "signOut": {
+      "action": "Wyloguj",
+      "title": "Wylogować użytkownika {name}?",
+      "body": "Wszystkie programy tego użytkownika zostaną zamknięte. Niezapisane dane mogą zostać utracone.",
+      "bodyCurrent": "Wszystkie programy bieżącego konta zostaną zamknięte, w tym Argus. Niezapisane dane mogą zostać utracone.",
+      "needsAdmin": "Wymagane uprawnienia administratora",
+      "done": "Wylogowano użytkownika {name}",
+      "denied": "Nie można wylogować użytkownika {name}: odmowa dostępu. Uruchom program Argus jako administrator i spróbuj ponownie.",
+      "gone": "Użytkownik {name} nie jest już zalogowany.",
+      "failed": "Nie można wylogować użytkownika {name}: {error}"
+    }
+  },
+  "sectionSearching": "Podczas wyszukiwania widoczne są wszystkie dopasowania; wyczyść wyszukiwanie, aby zwijać grupy",
+  "servicesSummary": "{names} i inne (usługi: {count})",
+  "pidExited": "PID {pid} już zakończył działanie.",
+  "priority": {
+    "realtime": "Czasu rzeczywistego",
+    "high": "Wysoki",
+    "aboveNormal": "Powyżej normalnego",
+    "normal": "Normalny",
+    "belowNormal": "Poniżej normalnego",
+    "idle": "Niski"
+  },
+  "ioPriority": {
+    "veryLow": "Bardzo niski",
+    "low": "Niski",
+    "normal": "Normalny",
+    "high": "Wysoki",
+    "critical": "Krytyczny"
+  },
+  "memoryPriority": {
+    "veryLow": "Bardzo niski",
+    "low": "Niski",
+    "medium": "Średni",
+    "belowNormal": "Poniżej normalnego",
+    "normal": "Normalny"
+  },
+  "cpuSets": {
+    "all": "Wszystkie rdzenie",
+    "performance": "Tylko rdzenie P",
+    "efficient": "Tylko rdzenie E",
+    "custom": "Niestandardowe"
+  },
+  "power": {
+    "veryLow": "Bardzo niskie",
+    "low": "Niskie",
+    "moderate": "Umiarkowane",
+    "high": "Wysokie",
+    "veryHigh": "Bardzo wysokie"
+  },
+  "menu": {
+    "endAll": {
+      "one": "Zakończ {count} proces",
+      "few": "Zakończ wszystkie {count} procesy",
+      "many": "Zakończ wszystkie {count} procesów",
+      "other": "Zakończ wszystkie {count} procesów"
+    },
+    "setPriority": "Ustaw priorytet",
+    "priorityAndCores": "Priorytet i rdzenie",
+    "ioPriority": "Priorytet I/O",
+    "memoryPriority": "Priorytet pamięci",
+    "cpuSets": "Rdzenie CPU",
+    "suspend": "Wstrzymaj proces",
+    "resume": "Wznów proces",
+    "advanced": "Zaawansowane",
+    "addRule": "Dodaj regułę",
+    "debug": "Debuguj",
+    "createDump": "Utwórz plik zrzutu pamięci",
+    "dumpCredentials": "Zawiera poświadczenia logowania",
+    "copyPid": "Kopiuj PID",
+    "copyPidWhat": "PID",
+    "copyColumn": "Kopiuj „{column}”",
+    "columnWhat": "„{column}”",
+    "details": "Szczegóły"
+  },
+  "tree": {
+    "expandAll": "Rozwiń wszystko",
+    "collapseAll": "Zwiń wszystko"
+  },
+  "vitals": {
+    "open": "Wyświetl {device} na stronie Wydajność",
+    "diskActive": "Aktywność {value}%",
+    "netTitle": "O: odebrano, W: wysłano",
+    "netRates": "O: {received} W: {sent}"
+  },
+  "memoryScope": {
+    "vital": "Użycie pamięci fizycznej w całym systemie to pamięć łączna minus dostępna. Obejmuje pamięć w użyciu i zmodyfikowaną.",
+    "header": "Wartość procentowa to użycie pamięci fizycznej w całym systemie. Wiersze pokazują prywatne zestawy robocze, zsumowane dla grup.",
+    "section": "Suma prywatnych zestawów roboczych w tej kategorii. Pamięć współdzielona i systemowa jest liczona osobno."
+  },
+  "columns": {
+    "choose": "Wybierz kolumny",
+    "autoWidth": "Automatyczne szerokości",
+    "fullWidth": "Pełna szerokość",
+    "fitWidth": "Dopasuj szerokość tej kolumny",
+    "edgeHint": "Przeciągnij, aby zmienić rozmiar; kliknij dwukrotnie, aby dopasować",
+    "yes": "Tak",
+    "no": "Nie",
+    "reset": "Przywróć domyślne kolumny",
+    "apply": "OK",
+    "chooseMore": "Wybierz kolumny…",
+    "sortAscending": "Sortuj rosnąco",
+    "sortDescending": "Sortuj malejąco",
+    "hide": "Ukryj kolumnę {name}",
+    "description": "Przeciągnij elementy listy po prawej lub nagłówki kolumn, aby zmienić ich kolejność.",
+    "networkUnavailable": "Wybrane kolumny sieci pojawią się, gdy będą dostępne dane o ruchu.",
+    "networkSlotsFull": "W systemie Windows nie ma już wolnych sesji śledzenia zdarzeń, więc na razie nie można mierzyć ruchu sieciowego poszczególnych procesów. Argus ponawia próby automatycznie; miejsca zajmują też sesje pozostawione przez inne programy, a zwalnia je ponowne uruchomienie komputera.",
+    "gpuUnavailable": "Nie wykryto GPU. Wybrane kolumny GPU są ukryte.",
+    "category": {
+      "general": "Ogólne",
+      "cpu": "CPU",
+      "memory": "Pamięć",
+      "io": "Dysk i I/O",
+      "network": "Sieć",
+      "gpu": "GPU",
+      "all": "Wszystkie"
+    },
+    "order": "Kolejność kolumn",
+    "moveUp": "W górę",
+    "moveDown": "W dół",
+    "remove": "Usuń",
+    "search": "Szukaj kolumn lub opisów",
+    "selectAll": "Zaznacz wszystko",
+    "clear": "Wyczyść",
+    "noMatch": "Brak pasujących kolumn",
+    "fixed": "Stała",
+    "selectionSummary": "Wybrano: {count}",
+    "virtualAliases": "pamięć wirtualna bajty wirtualne rezerwacja adresów virtual memory"
+  },
+  "basePriorityBetween": "Priorytet podstawowy ustawiony przez system Windows, pomiędzy {below} a {above}.",
+  "basePriorityCustom": "Priorytet podstawowy ustawiony przez system Windows dla tego procesu.",
+  "leak": {
+    "kind": {
+      "handles": "Wyciek dojść",
+      "children": "Narastające procesy podrzędne",
+      "orphans": "Pozostawiony proces"
+    },
+    "mark": {
+      "one": "{count} możliwy wyciek zasobów",
+      "few": "{count} możliwe wycieki zasobów",
+      "many": "{count} możliwych wycieków zasobów",
+      "other": "{count} możliwych wycieków zasobów"
+    },
+    "handlesExtreme": "Liczba dojść: {handles}, znacznie więcej niż zwykle mają procesy",
+    "handlesExtremeGrowing": "Liczba dojść: {handles}, znacznie więcej niż zwykle mają procesy; przybyło {growth} w ciągu {span}",
+    "handlesGrowing": "Liczba dojść rosła przez {span}: o {growth}, do {handles}",
+    "childrenGrowing": "Procesy podrzędne uruchomione w ciągu {span}, które się nie zakończyły: {growth}; obecnie działa: {children}",
+    "orphansIdle": "Procesy {name}, które przetrwały swój proces nadrzędny i nie używały procesora przez co najmniej {span}: {instances}",
+    "brief": {
+      "handles": "Dojścia: {handles}",
+      "children": "Procesy podrzędne: {children}",
+      "orphans": "Pozostawione wystąpienia: {instances}"
+    },
+    "title": {
+      "handles": "Możliwy wyciek dojść",
+      "children": "Procesy podrzędne stale się gromadzą",
+      "orphans": "Pozostawione procesy"
+    },
+    "advice": {
+      "handles": "Zakończenie lub ponowne uruchomienie procesu zwalnia te dojścia. Jeśli problem się powtarza, zaktualizuj lub odinstaluj oprogramowanie, do którego należy proces.",
+      "children": "Rozwiń proces, aby zobaczyć jego procesy podrzędne, i zakończ niepotrzebne. Jeśli problem się powtarza, zaktualizuj lub odinstaluj oprogramowanie, do którego należy proces.",
+      "orphans": "Zwykle pozostają po zamkniętych terminalach lub narzędziach. Zakończ je, gdy masz pewność, że nie są już potrzebne."
+    },
+    "trend": {
+      "handles": "Dojścia · ostatnie {span}",
+      "children": "Procesy podrzędne · ostatnie {span}"
+    },
+    "ignore": "Ignoruj ten program",
+    "ignored": "Wycieki zasobów w {name} nie będą wskazywane. Możesz to przywrócić w ustawieniach.",
+    "undo": "Cofnij",
+    "settings": "Ustawienia alertów o wyciekach"
+  },
+  "selection": {
+    "end": {
+      "one": "Zakończ {count} zaznaczony proces",
+      "few": "Zakończ {count} zaznaczone procesy",
+      "many": "Zakończ {count} zaznaczonych procesów",
+      "other": "Zakończ {count} zaznaczonych procesów"
+    },
+    "names": {
+      "one": "{names} ({count} element)",
+      "few": "{names} i inne, łącznie {count} elementy",
+      "many": "{names} i inne, łącznie {count} elementów",
+      "other": "{names} i inne, łącznie {count} elementów"
+    },
+    "count": {
+      "one": "Zaznaczono {count} element",
+      "few": "Zaznaczono {count} elementy",
+      "many": "Zaznaczono {count} elementów",
+      "other": "Zaznaczono {count} elementów"
+    },
+    "items": "Zaznaczone elementy ({count})",
+    "only": "Zaznacz tylko ten element"
+  },
+  "window": {
+    "label": "Okno",
+    "bringToFront": "Przenieś na wierzch",
+    "restore": "Przywróć",
+    "minimize": "Minimalizuj",
+    "maximize": "Maksymalizuj",
+    "close": "Zamknij okno",
+    "copyTitle": "Kopiuj tytuł"
+  },
+  "type": {
+    "apps": "Aplikacja",
+    "background": "Proces w tle",
+    "windows": "Proces systemu Windows"
+  },
+  "appMark": {
+    "windows": {
+      "one": "Aplikacja: {count} okno na pasku zadań",
+      "few": "Aplikacja: {count} okna na pasku zadań",
+      "many": "Aplikacja: {count} okien na pasku zadań",
+      "other": "Aplikacja: {count} okien na pasku zadań"
+    },
+    "suspended": "Aplikacja: wstrzymana przez system Windows"
+  },
+  "featured": {
+    "title": "Wyróżnione procesy",
+    "description": "Dodaj pojedynczo programy, które chcesz mieć na oku. Proces jest wyróżniony, gdy nazwa jego pliku zawiera wpis, bez względu na wielkość liter: argus obejmuje argus.exe i argus-helper.exe.",
+    "entryHint": "Nazwa pliku lub jej część; kilka oddziel znakiem |, np. argus|code.exe",
+    "addEntry": "Dodaj",
+    "removeEntry": "Usuń „{name}”",
+    "emptyList": "Brak wyróżnionych procesów",
+    "notRunning": "Nieuruchomiony",
+    "duplicate": "Ten wpis jest już na liście.",
+    "full": "Można wyróżnić maksymalnie 100 wpisów.",
+    "done": "Gotowe",
+    "showOnly": "Pokaż tylko wyróżnione procesy",
+    "showAll": "Pokaż wszystkie procesy",
+    "manage": "Wyróżnione procesy…",
+    "manageHint": "Wyróżnionymi procesami można zarządzać z menu Więcej akcji.",
+    "addProcess": "Dodaj do wyróżnionych",
+    "removeProcess": "Usuń z wyróżnionych",
+    "none": "Żaden z wyróżnionych procesów nie jest uruchomiony."
+  },
+  "subprocess": {
+    "more": "{title} (+{count})",
+    "role": {
+      "extension": "Proces rozszerzenia",
+      "media": "Usługa multimediów",
+      "plugin": "Proces wtyczki"
+    }
+  },
+  "marks": {
+    "hung": "Nie odpowiada",
+    "hungFor": "Okno nie odpowiada od około {span}",
+    "hungMember": "Okno {name} nie odpowiada od około {span}",
+    "hungCount": {
+      "one": "{count} proces z oknem, które nie odpowiada, najdłużej od około {span}",
+      "few": "{count} procesy z oknem, które nie odpowiada, najdłużej od około {span}",
+      "many": "{count} procesów z oknem, które nie odpowiada, najdłużej od około {span}",
+      "other": "{count} procesów z oknem, które nie odpowiada, najdłużej od około {span}"
+    },
+    "x86": "32-bitowy",
+    "x86Hint": "Program 32-bitowy",
+    "x86Count": {
+      "one": "{count} proces 32-bitowy",
+      "few": "{count} procesy 32-bitowe",
+      "many": "{count} procesów 32-bitowych",
+      "other": "{count} procesów 32-bitowych"
+    },
+    "elevated": "Działa jako administrator",
+    "elevatedCount": {
+      "one": "{count} proces działający jako administrator",
+      "few": "{count} procesy działające jako administrator",
+      "many": "{count} procesów działających jako administrator",
+      "other": "{count} procesów działających jako administrator"
+    },
+    "invalid": "Nieprawidłowy podpis",
+    "invalidHint": "Podpis cyfrowy nie przeszedł weryfikacji",
+    "invalidReason": "Podpis cyfrowy nie przeszedł weryfikacji: {reason}",
+    "invalidCount": {
+      "one": "{count} proces, którego podpis cyfrowy nie przeszedł weryfikacji",
+      "few": "{count} procesy, których podpis cyfrowy nie przeszedł weryfikacji",
+      "many": "{count} procesów, których podpis cyfrowy nie przeszedł weryfikacji",
+      "other": "{count} procesów, których podpis cyfrowy nie przeszedł weryfikacji"
+    },
+    "unsigned": "Niepodpisany",
+    "unsignedHint": "Plik programu nie ma podpisu cyfrowego, więc nie można potwierdzić jego wydawcy",
+    "unsignedCount": {
+      "one": "{count} proces, którego plik programu nie ma podpisu cyfrowego",
+      "few": "{count} procesy, których pliki programu nie mają podpisu cyfrowego",
+      "many": "{count} procesów, których pliki programu nie mają podpisu cyfrowego",
+      "other": "{count} procesów, których pliki programu nie mają podpisu cyfrowego"
+    }
+  }
+}
